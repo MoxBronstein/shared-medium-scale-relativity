@@ -133,7 +133,7 @@ def plot_stage22a(d22a: dict, out_dir: pathlib.Path, fig_dir: pathlib.Path) -> N
         Al = [by_L[str(int(L))]["A_lin"] for L in Ls]
         ax.loglog(Ls, Ad, mk, color=col, ms=5.5, label=rf"$A_{{\mathrm{{diag}}}}$ ({lbl})")
         ax.loglog(Ls, Ae, "--", color=col, lw=1.2, label=rf"$A_{{\mathrm{{ETH}}}}$ ({lbl})")
-        ax.loglog(Ls, Al, ":", color=col, lw=1.3, label=rf"$A_{{\mathrm{{lin}}}}=\mathcal{{K}}/L$ ({lbl})")
+        ax.loglog(Ls, Al, ":", color=col, lw=1.3, label=rf"$A_{{\mathrm{{lin}}}}\simeq\mathcal{{K}}/L$ ({lbl})")
     # Reference 1/L guide
     L_ref = np.array([7.0, 12.5])
     ax.loglog(L_ref, 0.145 / L_ref, "-", color=SLATE, lw=0.9, alpha=0.7)
@@ -157,7 +157,7 @@ def plot_stage22a(d22a: dict, out_dir: pathlib.Path, fig_dir: pathlib.Path) -> N
     ax.plot(dts_l, np.array(xx10["rt_A_series"]) / xx10["A_diag"], ":", color=AMBER, lw=1.2,
             label=rf"XX ($\sigma/\bar{{A}}={xx10['rt_rel_fluct']:.2f}$)")
     ax.plot(dts_l, np.array(xxx10["rt_A_series"]) / xxx10["A_diag"], "--", color=BRICK, lw=1.25,
-            label=rf"XXX ($\sigma/\bar{{A}}={xxx10['rt_rel_fluct']:.2f}$)")
+            label=rf"Int. XXZ ($\Delta_{{\mathrm{{XXZ}}}}=2$, $\sigma/\bar{{A}}={xxx10['rt_rel_fluct']:.2f}$)")
     ax.plot(dts_l, np.array(ch10["rt_A_series"]) / ch10["A_diag"], "-o", color=NAVY, ms=3.0, lw=1.4,
             label=rf"Chaotic XXZ ($\sigma/\bar{{A}}={ch10['rt_rel_fluct']:.2f}$)")
     ax.axhline(1.0, color=SLATE, ls="-", lw=0.8, alpha=0.7)
