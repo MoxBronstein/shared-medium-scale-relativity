@@ -1,0 +1,597 @@
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheoremstyle{zhplain}%
+  {6pt}{6pt}{\normalfont}{}{\bfseries}{。}{0.5em}{}
+\theoremstyle{zhplain}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{corollary}{推论}
+\renewcommand{\proofname}{\normalfont\textbf{证明}}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\DFS}{\mathrm{DFS}}
+\newcommand{\LR}{\mathrm{LR}}
+\newcommand{\ETH}{\mathrm{ETH}}
+\newcommand{\FDT}{\mathrm{FDT}}
+\newcommand{\CHSH}{\mathrm{CHSH}}
+\newcommand{\Zeno}{\mathrm{Zeno}}
+\newcommand{\OBC}{\mathrm{OBC}}
+\newcommand{\PBC}{\mathrm{PBC}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\ESD}{\mathrm{ESD}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\caus}{\mathrm{caus}}
+\newcommand{\nf}{\mathrm{nf}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\eq}{\mathrm{eq}}
+\newcommand{\post}{\mathrm{post}}
+\newcommand{\hop}{\mathrm{hop}}
+\newcommand{\cut}{\mathrm{cut}}
+\newcommand{\uncond}{\mathrm{uncond}}
+\newcommand{\dead}{\mathrm{dead}}
+\newcommand{\rest}{\mathrm{rest}}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\occ}{\mathrm{occ}}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\even}{\mathrm{even}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\id}{\mathbb{I}}
+
+\title{\textbf{共享介质尺度相对性：\\因果不平权、芝诺防火墙与测量诱导的剩余转译}}
+\author{Mox Bronstein}
+\date{2026 年 12 月 26 日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+当多名有限量子观察者不再各自占有私有隔离热浴，而是依次介入同一条有限长度局域量子多体介质时，先动者留下的物理剩余（尾迹）将瓦解信道因式分解（$\Lambda_{12}\neq\Lambda_1\otimes\Lambda_2$）并打破观察者平权。承接无绝对长度、质量或坍缩速率常数的尺度相对性框架，本文在一维 $U(1)$ 守恒自旋链上建立了“正—反—合”三幕动力学结构，证明了两条引理、三项定理与一条推论，并辅以高精度小尺度数值模拟验证。首先，在自然共享介质演化（正）中，极化 XX 真空的单激发解析解表明一阶相干渗漏 $|G|$ 领先于二阶因果污染 $|G|^2$ 越过 Lieb--Robinson 光锥前沿；在无限温（$\beta=0$）下，保单位性保证无条件边缘因果不平权恒为零（$A_{\caus}\equiv 0$）且键能耦合有向信号恒为零（$\Sigma_{1\to 2}^{\mathrm{bond}}\equiv 0$），而在有限温弱阻挫混沌链上，本征态热化假说（ETH）与线性涨落--耗散响应给出无自由参数的永久热漂移律 $A_{\lin}\simeq\mathcal{K}(\beta)/L$（$L=12$ 处吻合至 $1.6\%$ 以内）。其次，试图在中点插入连续测量芝诺防火墙以恢复观察者隔离（反），将触发精确断键能量账单 $\Delta E_{\cut}(\beta)\equiv -\langle H_{\hop,\cut}\rangle_\beta$（$\beta=1.2$ 处达 $2.655\,\Delta E_{O_1}$），在中等测量率 $\gamma_m\sim J$ 引发高达原始尾迹 $18.18$ 倍的反芝诺自污染灾变，并使不可因式分解度 $D_{\nf}(\gamma_m)$ 先压低再反弹回先存热关联地板 $D_{\nf}(\infty)=0.00619$。最后，在两探针脱耦后测量介质并广播经典结果（合），严格满足无信号平均态守恒，揭示了 $U(1)$ 同轴赤道断纠缠不可行引理与跨光锥暴涨 $562.7$ 倍的类空先存纠缠收割地板，在自旋交换与零净守恒荷键能两类耦合上诱导方向相反的有限温 $Z\leftrightarrow X$ 基底反转（$L=8$ 处分别为 $3.63$ 倍与 $3.09$ 倍，$L=10$ 放大至 $10.50$ 倍），且必须支付广延经典通信账单 $H_Z(K)/L\approx 0.90\text{ 比特/格点}$。综上，局域测量始终无法免费抹除共享介质中的物理剩余，而只能将其在因果尾迹、热力学加热、先存关联与经典通信账本之间转译。
+\end{abstract}
+
+% ============================================================================
+\section{引言、共享介质模型与物理自洽要求}\label{sec:intro}
+
+在前期文献~\cite{Bronstein2026a}（文献~1）与~\cite{Bronstein2026b}（文献~2）中，我们建立了一套无绝对尺度的观察者动力学框架，在标准线性量子力学内证明单观察者测量保真度、量子达尔文客观冗余~\cite{Zurek2009}、自主时钟反作用、双观察者共识、维格纳的朋友可逆性以及扩展维格纳的朋友局域友好性（LF）临界阈值~\cite{Bong2020}均完全由无量纲相对资源比决定。然而，前两项研究仍保留了一项最后的理想化假设：每个有限温热浴或内部寄存器均由单名观察者私有隔离持有，绝不在不同观察者之间共享。在该隔离前提下，双实验室信道严格满足因式分解（$\Lambda_{AB}=\Lambda_A\otimes\Lambda_B$；文献~2 引理~2），从而自动保持观察者平权与零跨室尾迹。
+
+真实的物理观察者很少栖居在互不相交的希尔伯特空间中，而是往往依次探测、加热并测量同一局域量子多体介质（如自旋链、光子波导或凝聚态衬底）上的重叠区域，其非马尔可夫记忆在介入间隔内沿介质因果传播~\cite{Chiribella2009,Pollock2018,Milz2021}。一旦两名观察者 $O_1$（于 $t=0$ 介入）与 $O_2$（于 $t=\Delta t$ 介入）依次耦合至同一条有限长度局域介质 $M$，$O_1$ 留下的物理剩余（尾迹）便在 Lieb--Robinson 光锥内扩散~\cite{Lieb1972,Hastings2006,Bravyi2006,Cheneau2012}，瓦解信道因式分解（$\Lambda_{12}\neq\Lambda_1\otimes\Lambda_2$），在混沌链中按本征态热化假说（ETH）热化~\cite{Deutsch1991,Srednicki1994,Rigol2008,DAlessio2016}（而非弛豫至可积链的广义吉布斯系综 GGE~\cite{Vidmar2016}），并从根本上打破先动者与后动者之间的平权。
+
+由此引出三个纯粹由无量纲相对资源比支配的核心问题：
+\begin{enumerate}
+\item \emph{正（自然共享尾迹）}：相干渗漏、有向因果污染与无条件边缘不平权如何随光锥因果比 $\Xi=v_{\LR}\Delta t/d$、逆温度 $\beta J$、对称扇区与介质长度 $L$ 标度？
+\item \emph{反（以测切场防火墙）}：第三位观察者 $O_m$ 能否通过在 $O_1$ 与 $O_2$ 之间施加连续局域测量芝诺防火墙~\cite{Misra1977,Kofman2000,Facchi2008} 切开介质并恢复隔离？强行切场会付出何种热力学加热、反芝诺自污染与先存关联代价？
+\item \emph{合（以测化剩剩余转译）}：若 $O_m$ 不阻断尾迹，而是在两位观察者完成介入后测量介质子集并广播经典结果——将受监测多体动力学~\cite{Li2018,Skinner2019,Fisher2023}、可局域化纠缠~\cite{Verstraete2004,Popp2005} 与纠缠收割~\cite{Reznik2003,PozasKerstjens2015} 联系起来——在何种对称性、空间覆盖度、测量基底与经典通信代价条件下，共享介质剩余可被转译为探针间的条件纠缠？
+\end{enumerate}
+
+需要明确界定的是，本文所称\emph{尺度相对性}专指标准量子力学内无量纲观察者--介质资源比的相对性，与分形时空标度理论无关。同样，下文讨论的各动力学相区与阈值跨越——包括光锥前沿（$\Xi\sim 1$）、空间覆盖门槛（$N_m\ge L/2$）、热纠缠猝死（ESD）与有限温基底反转——均指由信息论或动力学判据划分的有限尺寸操作性区域，而非热力学自由能的非解析相变。
+
+\subsection{一维 \texorpdfstring{$U(1)$}{U(1)} 守恒共享自旋链与局域介入耦合}
+
+设共享介质 $M$ 为长度 $L$ 的一维自旋-$1/2$ 链（开放边界 $\OBC$ 或周期边界 $\PBC$，均匀跃迁 $J=1.0$，取 $\hbar=1$）：
+\begin{equation}\label{eq:HM}
+H_M = J\sum_j \bigl(\sigma_j^+\sigma_{j+1}^- + \sigma_j^-\sigma_{j+1}^+\bigr) + \Delta_z J \sum_j \sigma_j^z\sigma_{j+1}^z + \Delta_2 J \sum_j \sigma_j^z\sigma_{j+2}^z + h_z \sum_j \sigma_j^z,
+\end{equation}
+其中 $\sigma^z|0\rangle=+|0\rangle$、$\sigma^z|1\rangle=-|1\rangle$、$\sigma^+=|0\rangle\langle 1|$、$\sigma^-=|1\rangle\langle 0|$。总 $U(1)$ 守恒荷 $\hat{Q}_M=\sum_{j=0}^{L-1}\frac{\id+\sigma_j^z}{2}$ 与 $H_M$ 严格对易（$[H_M,\hat{Q}_M]\equiv 0$）。由恒等式 $\sigma_j^+\sigma_{j+1}^-+\sigma_j^-\sigma_{j+1}^+=\frac{1}{2}(\sigma_j^x\sigma_{j+1}^x+\sigma_j^y\sigma_{j+1}^y)$ 可知，该记号下的标准 XXZ 各向异性参数为 $\Delta_{\mathrm{XXZ}}=2\Delta_z$，真正 $SU(2)$ 各向同性的海森堡 XXX 链位于 $\Delta_z=0.5$。本文对照式~\eqref{eq:HM} 的三类代表性参数：
+\begin{itemize}
+\item \emph{弱阻挫混沌主基准}：$\Delta_z=0.8,\ \Delta_2=0.4,\ h_z=0$（等价 $\Delta_{\mathrm{XXZ}}=1.6$）。次近邻耦合 $\Delta_2$ 打破贝特拟设（Bethe ansatz）可积性；虽然 $\Delta_2/\Delta_z=0.5$ 位于经典一维 ANNNI 模型的多相点，但在横向跃迁 $J=1$ 作用下有效避开了 $\Delta_z=\Delta_2=1.0$ 处的强周期-4 几何阻挫。
+\item \emph{可积对照路径}：自由费米子 XX 链（$\Delta_z=\Delta_2=0$）与有能隙可积 XXZ 链（$\Delta_z=1.0,\ \Delta_2=0$，对应标准各向异性 $\Delta_{\mathrm{XXZ}}=2.0$）。
+\end{itemize}
+介入开始前，介质处于无量纲逆温度 $\beta J$ 的正则吉布斯态 $\rho_M^{(\beta)}=e^{-\beta H_M}/\Tr(e^{-\beta H_M})$（$\beta=\infty$ 表示基态投影 $|E_0\rangle\langle E_0|$）。
+
+两名观察者 $O_1,O_2$ 将单比特探针 $S_1,S_2$ 分别于 $t=0$ 与 $t=\Delta t$ 瞬时耦合至介质的空间反演对称位置 $x_1,x_2$（间距 $d=|x_2-x_1|$），期间介质按 $V(\Delta t)=e^{-iH_M\Delta t}$ 演化（第~\ref{sec:zeno_firewall} 节替换为连续监测 CPTP 信道 $\mathcal{M}_{\Delta t}$）。本文并行考察两类 $U(1)$ 守恒局域耦合门：
+\begin{enumerate}
+\item \emph{单格点自旋交换耦合（\texttt{spin}，下文简称自旋交换耦合）}：
+\begin{equation}\label{eq:U_spin}
+U_a^{\mathrm{spin}}(\theta) = \exp\!\bigl[-i\theta\bigl(\sigma_{S_a}^+\sigma_{x_a}^- + \sigma_{S_a}^-\sigma_{x_a}^+\bigr)\bigr],
+\end{equation}
+在探针 $S_a$ 与格点 $x_a$ 间交换 $U(1)$ 守恒荷，开放边界下空间反演对称位置满足 $x_2=L-1-x_1$。
+\item \emph{双格点零净守恒荷逻辑无退相干子空间键能耦合（\texttt{bond}，主耦合，$\theta=\pi/4$，下文简称键能耦合）}：
+\begin{equation}\label{eq:U_bond}
+U_a^{\mathrm{bond}}(\theta) = \exp\!\bigl(-i\theta\,\sigma_{S_a}^z \otimes \hat{B}_{x_a}\bigr),
+\qquad
+\hat{B}_x \equiv \sigma_x^+\sigma_{x+1}^- + \sigma_x^-\sigma_{x+1}^+,
+\end{equation}
+其中 $x_a$ 标定耦合键 $(x_a,x_a+1)$ 的左端点，开放边界下反演对称条件为 $x_2=L-2-x_1$。键动能算符 $\hat{B}_x$ 严格守恒局域与全局 $U(1)$ 荷（$[\hat{B}_x,\hat{Q}_M]\equiv 0$），仅作用于 $\{|01\rangle,|10\rangle\}$ 张成的零净守恒荷逻辑无退相干子空间（DFS）~\cite{Zanardi1997,Lidar1998}：其平方 $\hat{B}_x^2=\frac{1}{2}(\id-\sigma_x^z\sigma_{x+1}^z)\equiv\hat{P}_{\odd}(x)$ 投影至活跃奇宇称扇区，而 $\hat{P}_{\even}(x)=\frac{1}{2}(\id+\sigma_x^z\sigma_{x+1}^z)$ 投影至被 $\hat{B}_x$ 湮灭的偶宇称死核 $\{|00\rangle,|11\rangle\}$。在 $\theta=\pi/4$ 处，单比特约化相干算符具有闭式表达：
+\begin{equation}\label{eq:U_eff}
+\hat{U}_{\eff}(x) \equiv e^{-2i\theta\hat{B}_x}\Big|_{\theta=\pi/4} = \hat{P}_{\even}(x) - i\hat{B}_x = \frac{1}{2}\bigl(\id + \sigma_x^z\sigma_{x+1}^z\bigr) - i\hat{B}_x.
+\end{equation}
+\end{enumerate}
+
+本文全部动力学相界与标度律仅依赖无量纲相对资源比：光锥因果比 $\Xi=v_{\LR}\Delta t/d$（$v_{\LR}\sim 2J$，固定 $d$ 下直接扫描无量纲延迟 $J\Delta t$）、无量纲逆温度与相互作用比 $(\beta J,\Delta_z,\Delta_2,h_z/J)$、热容尺度 $L$、防火墙测量率比 $\gamma_m/J$、剩余观测覆盖比 $N_m/L$ 以及经典通信熵密度 $H(K)/L$。表~\ref{tab:notation} 汇总了全文核心符号。
+
+\begin{table}[t]
+\centering
+\caption{共享介质模型（$\hbar=1, J=1.0$）与三幕操作性序参量的核心符号表。}
+\label{tab:notation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.41\linewidth}p{0.35\linewidth}@{}}
+\toprule
+符号 & 定义 & 物理含义 \\
+\midrule
+$H_M, \hat{Q}_M, \Delta_{\mathrm{XXZ}}$ & 式~\eqref{eq:HM}；$\hat{Q}_M=\sum_j\frac{\id+\sigma_j^z}{2}$；$\Delta_{\mathrm{XXZ}}=2\Delta_z$ & 一维 $U(1)$ 守恒局域共享自旋链（链长 $L$） \\
+$U_a^{\mathrm{spin}}, U_a^{\mathrm{bond}}$ & 式~\eqref{eq:U_spin}--\eqref{eq:U_bond}；$\hat{B}_x=\sigma_x^+\sigma_{x+1}^-+\mathrm{H.c.}$ & 自旋交换耦合与零净守恒荷 DFS 键能耦合~\cite{Zanardi1997,Lidar1998} \\
+$\hat{U}_{\eff}(x)$ & $\frac{1}{2}(\id+\sigma_x^z\sigma_{x+1}^z)-i\hat{B}_x$（$\theta=\pi/4$） & 键能耦合单探针约化相干算符 \\
+$\mathcal{J}_{12}(\Delta t)$ & 归一化 $16\times 16$（键能耦合等价 $4\times 4$）Choi 态 & 双观察者联合动力学信道态 \\
+$D_{\nf}, A_{\caus}, \Sigma_{1\to 2}$ & $\frac{1}{2}\|\mathcal{J}_{12}-\mathcal{J}_1\otimes\mathcal{J}_2\|_1$，$\frac{1}{2}\|\mathcal{J}_2-\mathcal{J}_1\|_1$，$\frac{1}{2}\|\mathcal{J}_2^{(|0\rangle_1)}-\mathcal{J}_2^{(|1\rangle_1)}\|_1$ & 不可因式分解度、边缘因果不平权、有向因果污染 \\
+$\mathcal{D}[L](\rho)$ & $L\rho L^\dagger-\frac{1}{2}\{L^\dagger L,\rho\}$ & 中点芝诺防火墙 GKSL 林德布拉德耗散子 \\
+$A_{m\to 2}, A_{1\to 2}$ & $\frac{1}{2}\|\mathcal{J}_2^{(\text{无}O_1)}-\mathcal{J}_1(0)\|_1$，$\frac{1}{2}\|\mathcal{J}_2^{(\text{有}O_1)}-\mathcal{J}_2^{(\text{无}O_1)}\|_1$ & 防火墙自污染与净穿透 $O_1$ 尾迹 \\
+$\bar{C}, \bar{S}_{\CHSH}, H(K)$ & $\sum_k p_k C(\rho_{S_1 S_2}^{(k)})$，$\sum_k p_k S_{\CHSH}^{(k)}$，$-\sum_k p_k\log_2 p_k$ & 转译平均纠缠度、CHSH 得分与经典通信账单 \\
+$\Xi, \beta J, \gamma_m/J, N_m/L$ & $v_{\LR}\Delta t/d$（$v_{\LR}\sim 2J$），吉布斯 $\beta$，测量率，覆盖比 & 无量纲观察者--介质相对资源比 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{五项物理自洽要求}
+
+承接文献~1~\cite{Bronstein2026a} 与文献~2~\cite{Bronstein2026b} 并适配至共享局域介质，本文全部解析推导与数值模拟遵循五项物理自洽要求：
+\begin{enumerate}
+\item \emph{零绝对尺度常数}：基本方程不引入任何固定背景长度、质量或自发坍缩速率，全部相区边界仅由无量纲相对比决定。
+\item \emph{无限温涨落--耗散零有效漂移边界}：在 $\beta=0$ 下，无限温对称介质的推迟线性响应恒为零（$\chi(t)=+i\theta(t)\langle[\hat{O}(t),\hat{O}(0)]\rangle_{\beta=0}\equiv 0$~\cite{Kubo1966}），强制无条件边缘不平权 $A_{\caus}(\beta=0)\equiv 0$，排除了引力诱导坍缩类机制，保证本文全部漂移与反作用纯粹源自局域多体动力学。
+\item \emph{单向因果律与零逆向信号}：后动者 $O_2$ 于 $t=\Delta t$ 施加的任何局域介入均不影响先动者 $O_1$ 的约化态与信道，即恒有 $\Sigma_{2\to 1}(\Delta t)\equiv 0$。
+\item \emph{线性演化与零特设尺度开关}：闭合动力学遵循线性幺正演化，受监测防火墙遵循线性完全正定保迹（CPTP）林德布拉德主方程，不引入态依赖非线性或特设的宏观--微观尺度阈值开关。
+\item \emph{无后选择漏失与无信号平均态守恒}：第~\ref{sec:remainder_translation} 节的一切第三观察者测量均保留全部结果分支 $k$，严格满足 $\sum_k p_k\rho_{S_1 S_2}^{(k)}\equiv\rho_{S_1 S_2}^{\uncond}$。
+\end{enumerate}
+
+正文按“正—反—合”三幕展开：第~\ref{sec:causal_asymmetry} 节建立自然共享介质中的双级光锥渗漏与 FDT--ETH $1/L$ 永久热漂移（引理~\ref{lem:xx_vacuum} 与定理~\ref{thm:fdt_eth}）；第~\ref{sec:zeno_firewall} 节刻画中点芝诺防火墙的断键能量恒等式、反芝诺自污染灾变与先存关联反弹（定理~\ref{thm:zeno_firewall}）；第~\ref{sec:remainder_translation} 节导出测量诱导剩余转译、$U(1)$ 同轴赤道断纠缠不可行引理、类空先存纠缠收割地板、双耦合反向 $Z\leftrightarrow X$ 基底反转与广延通信账单（引理~\ref{lem:u1_disentangle}、推论~\ref{cor:spacelike_harvest} 与定理~\ref{thm:remainder_translation}）；第~\ref{sec:discussion} 节讨论 8--12 比特处理器上的可检验方案并对三部曲作概念收束。
+
+% ============================================================================
+\section{因果不平权、光锥渗漏与 FDT--ETH \texorpdfstring{$1/L$}{1/L} 永久热漂移}\label{sec:causal_asymmetry}
+
+为在不假定信道因式分解的前提下刻画双观察者顺序动力学~\cite{Chiribella2009,Pollock2018,Milz2021}，制备两对最大纠缠贝尔态 $|\Phi^+\rangle_{R_1 S_1}\otimes|\Phi^+\rangle_{R_2 S_2}$（引入参考比特 $R_1,R_2$），依次施加 $U_1$、$V(\Delta t)$ 与 $U_2$ 后对介质求偏迹，得归一化 $16\times 16$ 联合 Choi 态 $\mathcal{J}_{12}(\Delta t)=\Tr_M[U_2 V(\Delta t)U_1(\Phi^+_{R_1 S_1}\otimes\Phi^+_{R_2 S_2}\otimes\rho_M^{(\beta)})U_1^\dagger V^\dagger(\Delta t)U_2^\dagger]$（对纯退相位键能耦合，$\mathcal{J}_{12}$ 仅支撑于 $\{|00\rangle,|11\rangle\}^{\otimes 2}$，等距等价于 $4\times 4$ 矩阵）。记边缘 Choi 态为 $\mathcal{J}_1=\Tr_{R_2 S_2}\mathcal{J}_{12}$、$\mathcal{J}_2=\Tr_{R_1 S_1}\mathcal{J}_{12}$，给定 $S_1$ 计算基输入 $|s\rangle_{S_1}$（$s\in\{0,1\}$）时 $O_2$ 的条件 Choi 态记为 $\mathcal{J}_2^{(|s\rangle_1)}$，由此定义三个操作性序参量：
+\begin{align}
+D_{\nf}(\Delta t) &\equiv \frac{1}{2}\bigl\|\mathcal{J}_{12}(\Delta t) - \mathcal{J}_1 \otimes \mathcal{J}_2(\Delta t)\bigr\|_1, \label{eq:Dnf_def}\\
+A_{\caus}(\Delta t) &\equiv \frac{1}{2}\bigl\|\mathcal{J}_2(\Delta t) - \mathcal{J}_1\bigr\|_1, \label{eq:Acaus_def}\\
+\Sigma_{1\to 2}(\Delta t) &\equiv \frac{1}{2}\bigl\|\mathcal{J}_2^{(|0\rangle_1)}(\Delta t) - \mathcal{J}_2^{(|1\rangle_1)}(\Delta t)\bigr\|_1, \label{eq:Sigma_def}
+\end{align}
+以及逆向因果诊断量 $\Sigma_{2\to 1}(\Delta t)\equiv\frac{1}{2}\|\mathcal{J}_1^{(|0\rangle_2)}-\mathcal{J}_1^{(|1\rangle_2)}\|_1$，后者由 $U_2$ 的保迹性保证恒为零。
+
+\subsection{极化 XX 真空中的双级光锥渗漏解析解}
+
+在考察有限温相互作用链之前，自由费米子单激发基准清晰揭示了跨 Lieb--Robinson 光锥~\cite{Lieb1972,Cheneau2012} 的双级渗漏层级。
+
+\begin{lemma}[极化 XX 真空双级光锥渗漏解析解]\label{lem:xx_vacuum}
+考虑初始化于极化真空 $|\vac\rangle=|1\rangle^{\otimes L}$（$\hat{Q}_M|\vac\rangle=0$）的自由费米子 XX 链（$\Delta_z=\Delta_2=h_z=0$），记单激发态为 $|x\rangle\equiv\sigma_x^+|\vac\rangle$，单激发格林函数为 $G_{x_2,x_1}(\Delta t)\equiv\langle x_2|e^{-iH_M^{\mathrm{XX}}\Delta t}|x_1\rangle$。在反演对称位置 $x_1,x_2$ 施加自旋交换耦合 $U_a^{\mathrm{spin}}(\theta)$ 时，对一切 $\theta$ 与 $\Delta t\ge 0$ 精确成立
+\begin{equation}\label{eq:xx_exact_sigma}
+\Sigma_{1\to 2}(\Delta t) = \sin^4\theta\,\bigl|G_{x_2,x_1}(\Delta t)\bigr|^2,
+\qquad
+A_{\caus}(\Delta t) = \frac{1}{2}\sin^4\theta\,\bigl|G_{x_2,x_1}(\Delta t)\bigr|^2,
+\end{equation}
+而在完全交换（$\theta=\pi/2$）处精确成立
+\begin{equation}\label{eq:xx_exact_Dnf}
+D_{\nf}(\Delta t) = \frac{1}{2}\bigl|G_{x_2,x_1}(\Delta t)\bigr| + \frac{1}{4}\bigl|G_{x_2,x_1}(\Delta t)\bigr|^2.
+\end{equation}
+因此，一阶相干信道渗漏 $|G_{x_2,x_1}|$ 领先于二阶因果布居污染 $|G_{x_2,x_1}|^2$ 越过光锥前沿 $\Xi\sim 1$。
+\end{lemma}
+
+\begin{proof}
+$U_1^{\mathrm{spin}}(\theta)$ 作用于 $|\vac\rangle$ 时保持 $|1\rangle_{S_1}|\vac\rangle$ 不变，并将 $|0\rangle_{S_1}|\vac\rangle$ 映为 $\cos\theta|0\rangle_{S_1}|\vac\rangle-i\sin\theta|1\rangle_{S_1}|x_1\rangle$。自由演化将 $|x_1\rangle$ 映为 $G|x_2\rangle+r|r_\perp\rangle$，其中 $G\equiv G_{x_2,x_1}(\Delta t)$，$r=\sqrt{1-|G|^2}$ 且 $\langle x_2|r_\perp\rangle=0$。输入 $|1\rangle_{S_1}$ 时，格点 $x_2$ 始终处于 $|1\rangle_{x_2}$，对应真空振幅阻尼 Choi 态 $\mathcal{J}_2^{(|1\rangle_1)}=\mathcal{J}_{\vac}=\mathcal{J}_1$（计算基对角元为 $\frac{1}{2}(\cos^2\theta,\sin^2\theta,0,1)$，$|00\rangle\langle 11|$ 相干元为 $\frac{1}{2}\cos\theta$）。输入 $|0\rangle_{S_1}$ 时，格点 $x_2$ 以概率 $q\equiv\sin^2\theta|G|^2$ 被占据，得 $\mathcal{J}_2^{(|0\rangle_1)}=(1-q)\mathcal{J}_{\vac}+q\mathcal{J}_{\occ}$，其中 $\mathcal{J}_{\occ}$ 为格点处于 $|0\rangle_{x_2}$ 时的反向阻尼 Choi 态。两式相减得对角矩阵 $\mathcal{J}_{\occ}-\mathcal{J}_{\vac}=\frac{1}{2}\sin^2\theta\,\operatorname{diag}(+1,-1,+1,-1)$，其迹范数为 $2\sin^2\theta$，立得 $\Sigma_{1\to 2}=\frac{1}{2}q\|\mathcal{J}_{\occ}-\mathcal{J}_{\vac}\|_1=\sin^4\theta|G|^2$。又因 $\mathcal{J}_2=\frac{1}{2}(\mathcal{J}_2^{(|0\rangle_1)}+\mathcal{J}_2^{(|1\rangle_1)})=\mathcal{J}_1+\frac{1}{2}q(\mathcal{J}_{\occ}-\mathcal{J}_{\vac})$，故 $A_{\caus}=\frac{1}{2}\Sigma_{1\to 2}$，证得式~\eqref{eq:xx_exact_sigma}。在 $\theta=\pi/2$ 处，追踪四组计算基输入在四个正交介质态 $\{|\vac\rangle,|x_2\rangle,|r_\perp\rangle,\sigma_{x_2}^+|r_\perp\rangle\}$ 上的演化，可得 $\mathcal{J}_{12}-\mathcal{J}_1\otimes\mathcal{J}_2$ 仅支撑于两个等谱的 $2\times 2$ 相干块 $\bigl(\begin{smallmatrix}\frac{1}{8}|G|^2 & \pm\frac{1}{4}G\\ \pm\frac{1}{4}G^* & \frac{1}{8}|G|^2\end{smallmatrix}\bigr)$（本征值 $\frac{1}{8}|G|^2\pm\frac{1}{4}|G|$）与四个对角元 $-\frac{1}{8}|G|^2$。因 $|G|\le 1$ 保证 $\frac{1}{4}|G|\ge\frac{1}{8}|G|^2$，取本征值绝对值之和的一半得 $D_{\nf}=\frac{1}{2}[4(\frac{1}{8}|G|^2)+2(\frac{1}{4}|G|+\frac{1}{8}|G|^2)+2(\frac{1}{4}|G|-\frac{1}{8}|G|^2)]=\frac{1}{2}|G|+\frac{1}{4}|G|^2$，证得式~\eqref{eq:xx_exact_Dnf}。
+\end{proof}
+
+\subsection{无限温边界、双尾迹分裂与 FDT--ETH \texorpdfstring{$1/L$}{1/L} 永久热漂移}
+
+接着考察有限温相互作用自旋链，证明保单位性、自旋反转对称性、本征态热化~\cite{Deutsch1991,Srednicki1994,Rigol2008,DAlessio2016} 与线性涨落--耗散响应~\cite{Kubo1966} 如何共同支配共享介质尾迹。
+
+\begin{theorem}[无限温边界、双尾迹分裂与 FDT--ETH $\mathcal{O}(L^{-1})$ 永久热漂移]\label{thm:fdt_eth}
+设两名空间反演对称的观察者依次耦合至初始化于 $\rho_M^{(\beta)}$ 的 $U(1)$ 守恒链式~\eqref{eq:HM}：
+\begin{enumerate}
+\item \emph{无限温边界与双尾迹分裂}：在 $\beta=0$（$\rho_M^{(0)}=2^{-L}\id_M$）下，保单位性强制两类耦合均满足 $A_{\caus}(\beta=0)\equiv 0$，且受控幺正不变性进一步强制键能耦合满足 $\Sigma_{1\to 2}^{\mathrm{bond}}(\beta=0)\equiv 0$，但光锥内仍保持非因式分解量子关联（$D_{\nf}^{\mathrm{bond}}(\Delta t)>0$）。在有限温（$\beta>0$）且 $h_z=0$ 下，全局自旋反转对称性 $\hat{P}_X=\prod_{j=0}^{L-1}\sigma_j^x$ 严格屏蔽自旋交换耦合的边缘漂移（$A_{\caus}^{\mathrm{spin}}\equiv 0$），开启外场 $h_z\neq 0$ 后方打开守恒荷尾迹；与之相对，键能耦合探测 $\hat{P}_X$-偶的局域键能算符，即使在 $h_z=0$ 也凭纯热能尾迹同时打开 $A_{\caus}^{\mathrm{bond}}>0$ 与 $\Sigma_{1\to 2}^{\mathrm{bond}}>0$。
+\item \emph{FDT--ETH $\mathcal{O}(L^{-1})$ 永久热漂移}：在平移不变的周期边界混沌链上采用键能耦合（$\theta=\pi/4$），记 $O_1$ 无条件介入后的介质态为 $\rho_M^{\post}=\Tr_{S_1}[U_1(\frac{1}{2}\id_{S_1}\otimes\rho_M^{(\beta)})U_1^\dagger]$，注入能量为 $\Delta E_{O_1}=\Tr[H_M(\rho_M^{\post}-\rho_M^{(\beta)})]$，保持简并子空间的无穷时对角系综为 $\bar{\rho}_M=\sum_E P_E\rho_M^{\post}P_E$（对应永久不平权 $A_{\diag}$）。在 ETH 成立时，$\bar{\rho}_M$ 与满足能量匹配 $E_{\eq}(\beta_{\eff})=E_{\eq}(\beta)+\Delta E_{O_1}$ 的有效吉布斯态吻合（对应 $A_{\ETH}$），其领头阶线性响应给出无自由参数的 FDT 标度律：
+\begin{equation}\label{eq:Alin_fdt}
+A_{\lin} = \frac{\Delta E_{O_1}}{2}\,\frac{\bigl|\Cov_\beta\bigl(\hat{U}_{\eff}, H_M\bigr)\bigr|}{\Var_\beta(H_M)} \;\simeq\; \frac{\mathcal{K}(\beta)}{L} \qquad \bigl(= \tfrac{\mathcal{K}(\beta)}{L} + \mathcal{O}(L^{-2})\bigr),
+\end{equation}
+其中非厄米能量协方差定义为 $\Cov_\beta(\hat{U}_{\eff},H_M)\equiv\langle\hat{U}_{\eff}H_M\rangle_\beta-\langle\hat{U}_{\eff}\rangle_\beta\langle H_M\rangle_\beta$，标度系数 $\mathcal{K}(\beta)\equiv\frac{L\,\Delta E_{O_1}}{2}|\Cov_\beta(\hat{U}_{\eff},H_M)|/\Var_\beta(H_M)$ 趋于有限的 $\mathcal{O}(1)$ 热力学常数。
+\item \emph{混沌热化与可积复苏对照}：在长时窗口 $\Delta t\gg L/v_{\LR}$ 内，非可积混沌链显著压制围绕 $A_{\diag}$ 的时间涨落 $\sigma_t/\bar{A}_t$，而可积 XX 链与有能隙可积 XXZ 链（$\Delta_{\mathrm{XXZ}}=2.0$）呈现持续的非热复苏~\cite{Vidmar2016}。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+对第 1 条，$\beta=0$ 时由 $U_1$ 与 $V(\Delta t)$ 的幺正性立得 $\rho_M^{\post}(\Delta t)=V(\Delta t)\Tr_{S_1}[U_1(\frac{1}{2}\id_{S_1}\otimes 2^{-L}\id_M)U_1^\dagger]V^\dagger(\Delta t)=2^{-L}\id_M$，故 $\mathcal{J}_2(\Delta t)=\mathcal{J}_1$，$A_{\caus}(\beta=0)\equiv 0$。对键能受控门 $U_1^{\mathrm{bond}}(\theta)=\sum_{s\in\{0,1\}}|s\rangle\langle s|_{S_1}\otimes e^{-i(-1)^s\theta\hat{B}_{x_1}}$，两分支在 $\id_M$ 上均作幺正共轭保持 $2^{-L}\id_M$ 不变，故 $\mathcal{J}_2^{(|0\rangle_1)}=\mathcal{J}_2^{(|1\rangle_1)}$ 且 $\Sigma_{1\to 2}^{\mathrm{bond}}(\beta=0)\equiv 0$；但 $S_1$ 的非对角相干分量向介质注入无迹算符 $e^{-2i\theta\hat{B}_{x_1}}-\langle e^{-2i\theta\hat{B}_{x_1}}\rangle_0\id_M\neq 0$（在 $\theta=\pi/4$ 处化为 $\hat{U}_{\eff}(x_1)-\langle\hat{U}_{\eff}\rangle_0\id_M$），其在光锥内传播至 $x_2$ 给出 $D_{\nf}^{\mathrm{bond}}>0$。在 $\beta>0, h_z=0$ 时，$[\hat{P}_X,H_M]=0$ 且 $[\sigma_{S_1}^x\otimes\hat{P}_X,U_1^{\mathrm{spin}}]=0$，故 $\rho_M^{(\beta)}$ 与 $\rho_M^{\post}(\Delta t)$ 同时与 $\hat{Q}_M$ 和 $\hat{P}_X$ 对易；任意单格点约化密度矩阵 $\rho_{x_a}$ 从而既在 $\sigma^z$ 基下对角又在 $\sigma^x$ 共轭下不变，只能唯一取 $\rho_{x_2}(\Delta t)=\frac{1}{2}\id_{x_2}=\rho_{x_1}(0)$，证得 $A_{\caus}^{\mathrm{spin}}\equiv 0$。打开 $h_z\neq 0$ 打破 $\hat{P}_X$ 对称（$\langle\sigma_x^z\rangle_\beta\neq 0$），守恒荷尾迹随即开启。反之，$\hat{U}_{\eff}(x)$ 为 $\hat{P}_X$-偶算符且与局域键能关联，故 $O_1$ 的净注能 $\Delta E_{O_1}>0$ 在 $h_z=0$ 下仍移动 $\langle\hat{U}_{\eff}(x_2)\rangle$。
+
+对第 2 条，纯退相位键能耦合的单观察者 Choi 态 $\mathcal{J}_a$ 仅支撑于二维子空间 $\{|00\rangle,|11\rangle\}$，对角元为 $\frac{1}{2}(1,1)$、非对角元为 $\frac{1}{2}\langle\hat{U}_{\eff}(x_a)\rangle_{\rho_M}$，故 $\mathcal{J}_2-\mathcal{J}_1=\frac{1}{2}\bigl(\begin{smallmatrix}0 & \delta u\\ \delta u^* & 0\end{smallmatrix}\bigr)$ 的本征值为 $\pm\frac{1}{2}|\delta u|$，迹距离精确为 $A_{\caus}=\frac{1}{2}|\langle\hat{U}_{\eff}(x_2)\rangle_{\rho_M(\Delta t)}-\langle\hat{U}_{\eff}(x_1)\rangle_\beta|$。在周期边界混沌链上由 ETH 得 $\langle\hat{U}_{\eff}(x_2)\rangle_{\bar{\rho}_M}=\langle\hat{U}_{\eff}\rangle_{\beta_{\eff}}$，其中 $\beta_{\eff}=\beta+\delta\beta$ 满足 $E_{\eq}(\beta+\delta\beta)=E_{\eq}(\beta)+\Delta E_{O_1}$。利用 $\partial_\beta E_{\eq}=-\Var_\beta(H_M)$ 与 $\partial_\beta\langle\hat{U}_{\eff}\rangle_\beta=-\Cov_\beta(\hat{U}_{\eff},H_M)$，得 $\delta\beta=-\Delta E_{O_1}/\Var_\beta(H_M)+\mathcal{O}(L^{-2})$ 及 $\delta\langle\hat{U}_{\eff}\rangle=\Delta E_{O_1}\Cov_\beta(\hat{U}_{\eff},H_M)/\Var_\beta(H_M)+\mathcal{O}(L^{-2})$。因 $\Delta E_{O_1}=\mathcal{O}(1)$、短程热关联聚类保证 $\Cov_\beta(\hat{U}_{\eff},H_M)=\mathcal{O}(1)$，而能量方差 $\Var_\beta(H_M)=\mathcal{O}(L)$ 为广延量，取模的一半即证得式~\eqref{eq:Alin_fdt}。第 3 条源于混沌链本征基非对角矩阵元随 $L$ 指数压低，而可积 XX 与 XXZ 链的广延守恒荷阻止体系弛豫至正则吉布斯态~\cite{DAlessio2016,Vidmar2016}。
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_stage22a.pdf}
+\caption{共享介质光锥渗漏与 FDT--ETH $1/L$ 永久热漂移（引理~\ref{lem:xx_vacuum} 与定理~\ref{thm:fdt_eth}）。(a) $L=8$ 开放边界极化 XX 真空（$x_1=1, x_2=6, d=5, \theta=\pi/2$）双级光锥渗漏：一阶 $D_{\nf}$ 领先于二阶 $\Sigma_{1\to 2}$ 与 $A_{\caus}$，与式~\eqref{eq:xx_exact_sigma}--\eqref{eq:xx_exact_Dnf} 吻合至 $9.47\times 10^{-16}$。(b) $L=8$ 开放边界混沌 XXZ 链（$\Delta_z=0.8,\Delta_2=0.4$）无限温边界与双尾迹分裂：图中绘制了键能耦合（$\beta=1.2, h_z=0$ 与 $\beta=0$，后者 $\Sigma_{1\to 2}^{\mathrm{bond}}\equiv 0$ 而 $D_{\nf}$ 峰值达 $0.0565$）以及自旋交换耦合在 $h_z=0.8$ 处的守恒荷尾迹 $A_{\caus}$（$h_z=0$ 下受对称性屏蔽的自旋交换耦合零线 $A_{\caus}\equiv 0$ 未另行绘出）。(c) 周期边界混沌链 $L=6,8,10,12$（$\beta=0.8, 1.2$）上 $A_{\diag}$ 对比 ETH 预言 $A_{\ETH}$ 与无自由参数线性 FDT 律 $A_{\lin}\simeq\mathcal{K}(\beta)/L$。(d) $L=10, \beta=1.2$ 长时窗口（$\Delta t\in[30,90]$）上混沌热化（$\sigma_t/\bar{A}_t=0.308$）对比有能隙可积 XXZ（$\Delta_{\mathrm{XXZ}}=2.0$，$0.496$）与自由费米子 XX（$0.800$）复苏。}
+\label{fig:act1_causal}
+\end{figure}
+
+图~\ref{fig:act1_causal} 给出了精确对角化与分块演化的数值验证。全网格上逆向因果保持至 $\max\Sigma_{2\to 1}=1.02\times 10^{-15}$。在 $L=8$ 开放边界极化 XX 真空（$x_1=1, x_2=6, d=5$，光锥前沿 $J\Delta t\sim d/2=2.5$）上，式~\eqref{eq:xx_exact_sigma}--\eqref{eq:xx_exact_Dnf} 与数值解的最大误差为 $9.47\times 10^{-16}$。在 $L=8$ 开放边界弱阻挫混沌链（$\Delta_z=0.8, \Delta_2=0.4$，反演对称探针坐标分别为键能耦合 $(x_1,x_2)=(1,5), d=4$ 与自旋交换耦合 $(1,6), d=5$）上，$\beta=0, h_z=0$ 处两类耦合的 $A_{\caus}\le 2.31\times 10^{-16}$，键能耦合的 $\Sigma_{1\to 2}\le 5.61\times 10^{-17}$，而光锥内 $D_{\nf}$ 峰值达 $0.0565$；在 $\beta=1.2$ 下，自旋交换耦合在 $h_z=0$ 处保持 $A_{\caus}=0$、开启 $h_z=0.8$ 后打开守恒荷尾迹（$A_{\caus}=0.0204$），键能耦合则在 $h_z=0$ 即凭纯热能尾迹打开 $A_{\caus}$（峰值 $0.0301$）与 $\Sigma_{1\to 2}$（峰值 $0.1982$）。在周期边界混沌链 $L=6,8,10,12$ 上，标度系数 $\mathcal{K}(\beta)$ 迅速稳定（$L=8,10,12$ 在 $\beta=0.8$ 处为 $0.1581, 0.1582, 0.1583$，在 $\beta=1.2$ 处为 $0.2033, 0.2018, 0.2017$），含 $\mathcal{O}(L^{-2})$ 有限尺寸修正的 $L=8,10,12$ 有效拟合幂律指数分别为 $\alpha_{\diag}=-0.916$（$\beta=0.8$）与 $-0.921$（$\beta=1.2$）；$L=12$ 处 $A_{\diag}$（$\beta=0.8$ 为 $0.01326$，$\beta=1.2$ 为 $0.01656$）相对 $A_{\ETH}$（$0.01305$；$0.01660$）的偏差仅 $1.60\%$ 与 $0.22\%$，相对无参 FDT 闭式 $A_{\lin}$（$0.01319$；$0.01680$）的偏差仅 $0.50\%$ 与 $1.45\%$。最后，在 $L=10, \beta=1.2$ 长时窗口 $\Delta t\in[30,90]$ 上，混沌链相对时间涨落为 $\sigma_t/\bar{A}_t=0.308$（实时均值与 $A_{\diag}$ 偏差仅 $1.33\%$），明显低于有能隙可积 XXZ 链（$\Delta_{\mathrm{XXZ}}=2.0$，$0.496$）与自由费米子 XX 链（$0.800$）。
+
+% ============================================================================
+\section{芝诺防火墙、不可约断键账单与先存关联反弹}\label{sec:zeno_firewall}
+
+既然共享链上的自然演化必然将 $O_1$ 的热与因果尾迹传至 $O_2$，一个自然的反命题随之提出：第三位观察者 $O_m$ 能否在 $O_1$ 与 $O_2$ 之间的中点区域 $C$ 施加连续局域测量，借助量子芝诺效应~\cite{Misra1977,Facchi2008} 强行切断介质，从而恢复观察者隔离？
+
+在 $L=8$ 开放边界弱阻挫混沌链（$\Delta_z=0.8, \Delta_2=0.4, h_z=0, \beta=1.2$）上，令 $O_1$ 耦合于键 $(1,2)$、$O_2$ 耦合于键 $(5,6)$（间距 $d=4$，键能耦合 $\theta=\pi/4$）。在 $t\in[0,\Delta t]$ 内（主扫描 $\Delta t=4.0$，另设 $\Delta t=8.0$ 对照），$O_m$ 对中点双格点 $C=\{3,4\}$ 施加由 GKSL 林德布拉德主方程~\cite{Lindblad1976,Gorini1976} 支配的连续局域退相干：
+\begin{equation}\label{eq:zeno_me}
+\dot{\rho}_M = -i\bigl[H_M, \rho_M\bigr] + \gamma_m\Bigl(\mathcal{D}[\sigma_3^z](\rho_M) + \mathcal{D}[\sigma_4^z](\rho_M)\Bigr),
+\qquad
+\mathcal{D}[L](\rho) \equiv L\rho L^\dagger - \frac{1}{2}\bigl\{L^\dagger L, \rho\bigr\}.
+\end{equation}
+对在中点两格点上均发生翻转的非对角矩阵元，式~\eqref{eq:zeno_me} 的退相干速率为 $4\gamma_m$。为区分来自 $O_1$ 的穿透尾迹与防火墙自身激发的扰动，将 $O_2$ 的边缘漂移精确拆分为防火墙自污染 $A_{m\to 2}$ 与给定防火墙下 $O_1$ 的净穿透尾迹 $A_{1\to 2}$：
+\begin{equation}\label{eq:firewall_decomp}
+A_{m\to 2}(\Delta t) \equiv \frac{1}{2}\bigl\|\mathcal{J}_2^{(\text{无}O_1)}(\Delta t) - \mathcal{J}_1(0)\bigr\|_1,
+\qquad
+A_{1\to 2}(\Delta t) \equiv \frac{1}{2}\bigl\|\mathcal{J}_2^{(\text{有}O_1)}(\Delta t) - \mathcal{J}_2^{(\text{无}O_1)}(\Delta t)\bigr\|_1,
+\end{equation}
+并同步记录防火墙向介质注入的能量 $\Delta E_m(\Delta t)=\Tr[H_M(\rho_M^{(\text{无}O_1)}(\Delta t)-\rho_M^{(\beta)})]$ 与冯·诺依曼熵增 $\Delta S_m(\Delta t)=S_{\mathrm{nats}}(\rho_M^{(\text{无}O_1)}(\Delta t))-S_{\mathrm{nats}}(\rho_M^{(\beta)})$。
+
+\begin{theorem}[断键能量恒等式、反芝诺自污染灾变与先存关联反弹]\label{thm:zeno_firewall}
+在式~\eqref{eq:HM} 的局域自旋链上对中点 $C=\{3,4\}$ 施加芝诺防火墙式~\eqref{eq:zeno_me} 时：
+\begin{enumerate}
+\item \emph{精确断键能量恒等式}：记中点瞬时 $Z$ 基投影退相干为 $\mathcal{P}_C(\rho)\equiv\sum_{z_3,z_4\in\{0,1\}}P_{z_3,z_4}\rho P_{z_3,z_4}$（$P_{z_3,z_4}=|z_3,z_4\rangle\langle z_3,z_4|_{3,4}$），并记触及 $C$ 的三条跃迁键 $(2,3),(3,4),(4,5)$ 之和为 $H_{\hop,\cut}=J\sum_{j\in\{2,3,4\}}(\sigma_j^+\sigma_{j+1}^-+\sigma_j^-\sigma_{j+1}^+)$。因所有近邻 $\Delta_z$、次近邻 $\Delta_2$ 与纵场 $h_z$ 项均仅含 $\sigma^z$ 而与 $P_{z_3,z_4}$ 严格对易，瞬时切断自旋链的热力学能量代价在全温区 $\beta\ge 0$ 满足精确恒等式：
+\begin{equation}\label{eq:bond_severing}
+\Delta E_{\cut}(\beta) \equiv \Tr\!\bigl[H_M\bigl(\mathcal{P}_C(\rho_M^{(\beta)}) - \rho_M^{(\beta)}\bigr)\bigr] \equiv -\bigl\langle H_{\hop,\cut}\bigr\rangle_\beta,
+\end{equation}
+构成由切口处跃迁关联决定的不可约热力学账单~\cite{Landauer1961,Guryanova2020}。
+\item \emph{强芝诺因果截断与反芝诺自污染灾变}：在强芝诺极限 $\gamma_m/J\to\infty$ 下，有效动力学投影至分块对角的芝诺哈密顿量
+\begin{equation}\label{eq:H_zeno}
+H_{\Zeno} = H_M - H_{\hop,\cut} = \sum_{z_3,z_4} P_{z_3,z_4}\bigl[H_L(z_3,z_4) + H_R(z_3,z_4)\bigr],
+\end{equation}
+严格阻断跨切口的动力学传输：$\Sigma_{1\to 2}(\infty)=A_{1\to 2}(\infty)\equiv 0$。然而在中等测量率 $\gamma_m\sim J$ 附近，芝诺块间的二阶有效耗散跃迁率达到峰值（多体反芝诺区~\cite{Kofman2000}），向介质泵入远超断键账单的能量 $\Delta E_m\gg\Delta E_{\cut}$ 与熵增 $\Delta S_m$，并向 $O_2$ 辐射远超原始无屏蔽尾迹 $A_{1\to 2}(0)$ 的自污染波 $A_{m\to 2}$。
+\item \emph{先存关联非单调反弹与断键冲击波}：即便在 $\gamma_m=\infty$ 极限下，$\mathcal{P}_C$ 仍保留平衡热态 $\rho_M^{(\beta)}$ 中原本跨 $C$ 存在的经典与条件左右关联，使联合信道保持严格非零的不可因式分解地板 $D_{\nf}(\infty)>0$，且 $t=0$ 处的瞬时断键淬火自身向 $O_2$ 发射持续传播的自污染冲击波 $A_{m\to 2}(\Delta t)>0$。随着 $\gamma_m$ 由 $0$ 增至 $\infty$，$D_{\nf}(\gamma_m)$ 先被中等速率的反芝诺加热冲刷至远低于 $D_{\nf}(\infty)$ 的谷底，随后在强芝诺冻结保护先存热关联的作用下反弹回 $D_{\nf}(\infty)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+对第 1 条，将 $H_M$ 拆写为 $H_M=H_{\diag,C}+H_{\hop,\cut}$，其中 $H_{\diag,C}$ 包含不触及 $C$ 的其余跃迁键以及全部 $\Delta_z,\Delta_2,h_z$ 项。由 $[P_{z_3,z_4},H_{\diag,C}]=0$，而 $H_{\hop,\cut}$ 每一项均翻转 $C$ 中至少一个自旋从而满足 $P_{z_3,z_4}H_{\hop,\cut}P_{z_3,z_4}\equiv 0$，得 $\mathcal{P}_C(H_M)=H_{\diag,C}=H_M-H_{\hop,\cut}$。利用迹的循环不变性立得 $\Tr[H_M\mathcal{P}_C(\rho_M^{(\beta)})]=\Tr[\mathcal{P}_C(H_M)\rho_M^{(\beta)}]=\Tr[(H_M-H_{\hop,\cut})\rho_M^{(\beta)}]$，证得式~\eqref{eq:bond_severing}。对第 2 条，在 $\gamma_m/J\to\infty$ 下绝热消去不同 $(z_3,z_4)$ 扇区间的相干元，幺正生成元投影为 $H_{\Zeno}=\mathcal{P}_C(H_M)=H_M-H_{\hop,\cut}$~\cite{Facchi2008}。正因切口宽度 $|C|=2$ 恰好等于次近邻 $\Delta_2$ 相互作用程（使左段 $\{0,1,2\}$ 与右段 $\{5,6,7\}$ 间距为 $3>2$），$H_{\Zeno}$ 不含任何跨切口的 $\Delta_2$ 耦合：$H_L(z_3,z_4)$ 仅作用于 $\{0,1,2\}$、$H_R(z_3,z_4)$ 仅作用于 $\{5,6,7\}$（$z_3,z_4$ 仅经由 $\Delta_z,\Delta_2$ 作为经典边界场进入，切口内常数能 $E_C(z_3,z_4)$ 在各 $(z_3,z_4)$ 块内幺正共轭中消去）。于是演化算符条件因式分解为 $e^{-iH_{\Zeno}\Delta t}=\sum_{z_3,z_4}P_{z_3,z_4}\,e^{-iH_L(z_3,z_4)\Delta t}\otimes e^{-iH_R(z_3,z_4)\Delta t}$。因 $U_1$ 仅作用于 $S_1\cup\{1,2\}$，对 $S_1\cup\{0,1,2\}$ 求偏迹将在每个 $(z_3,z_4)$ 块中精确消去 $U_1$，证得 $\Sigma_{1\to 2}(\infty)=A_{1\to 2}(\infty)\equiv 0$。在有限 $\gamma_m$ 下，对 $H_{\hop,\cut}$ 作二阶微扰得块间有效跃迁率 $\Gamma_{\eff}\sim J^2\gamma_m/(\gamma_m^2+\Delta E_{\loc}^2)$，其在 $\gamma_m\to 0$ 与 $\gamma_m\to\infty$ 两端均趋零而在 $\gamma_m\sim J$ 处取峰，驱动加热与自污染峰值。对第 3 条，由于 $\mathcal{P}_C(\rho_M^{(\beta)})=\sum_{z_3,z_4}p_{z_3,z_4}P_{z_3,z_4}\otimes\rho_{LR}^{(z_3,z_4)}$ 借助混合权重 $p_{z_3,z_4}$ 与条件关联态 $\rho_{LR}^{(z_3,z_4)}$（含全局 $\hat{Q}_M$ 约束）保留了跨 $C$ 的先存关联，故 $\mathcal{J}_{12}(\infty)\neq\mathcal{J}_1\otimes\mathcal{J}_2(\infty)$ 且 $D_{\nf}(\infty)>0$；同时 $[\mathcal{P}_C(\rho_M^{(\beta)}),H_{\Zeno}]\neq 0$，使 $t=0$ 断键淬火沿 $\{5,6,7\}$ 激发非定态能量输运，产生 $A_{m\to 2}(\Delta t)>0$。
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_stage22b.pdf}
+\caption{在 $L=8$ 开放边界混沌 XXZ 链（$\Delta_z=0.8, \Delta_2=0.4, \beta=1.2$，键能耦合 $\theta=\pi/4$，主扫描 $\Delta t=4.0$）上的中点芝诺防火墙（定理~\ref{thm:zeno_firewall}）。(a) 有向信号 $\Sigma_{1\to 2}$ 与净穿透尾迹 $A_{1\to 2}$ 的指数截断，对比 $\gamma_m=1.0$ 处高达 $18.18$ 倍的反芝诺自污染峰 $A_{m\to 2}$。(b) 热力学加热账单 $\Delta E_m/\Delta E_{O_1}$（峰值 $5.01$ 倍）与熵增 $\Delta S_m$（峰值 $1.768\text{ nat}$），在大 $\gamma_m$ 下平滑趋近精确断键账单 $\Delta E_{\cut}=2.655\,\Delta E_{O_1}$ 与 $\Delta S_{\cut}=0.7187\text{ nat}$。(c) $\Delta t=4.0$ 与 $\Delta t=8.0$ 两条扫描曲线上不可因式分解度 $D_{\nf}(\gamma_m)$ 的非单调反弹（$\Delta t=4.0$ 处由反芝诺谷底 $0.00209$ 反弹回先存关联地板 $D_{\nf}(\infty)=0.00619$，$\Delta t=8.0$ 处反弹至 $0.00608$）。(d) $\gamma_m=\infty$ 断键淬火激发的自污染冲击波 $A_{m\to 2}(\Delta t)$ 与不可因式分解度 $D_{\nf}(\Delta t)$ 在 $\Delta t\in[0,8]$ 上的演化。}
+\label{fig:act2_firewall}
+\end{figure}
+
+式~\eqref{eq:zeno_me} 在 $256\times 256$ 密度矩阵空间上的直接数值模拟采用严格保正、保迹的自适应二阶 Strang 分裂算法~\cite{Strang1968}，步长受控于 $\gamma_m h\le 1/12$（在 $\gamma_m=16, \Delta t=4.0$ 处取 $n=768$ 步，$\gamma_m=32$ 处取 $n=1536$ 步）。在 $\gamma_m=16, \Delta t=4.0$ 上步长减半（$n=768\to 1536$）呈严格 $4.0$ 倍二阶收敛，四项监控差值分别为 $\delta D_{\nf}=4.33\times 10^{-6}$、$\delta A_{m\to 2}=2.54\times 10^{-5}$、$\delta(\Delta S_m)=7.03\times 10^{-4}$ 与 $\delta\Sigma_{1\to 2}=5.21\times 10^{-7}$；$\gamma_m=32$ 处自适应步长给出 $\Delta S_m=0.8876\text{ nat}$，平滑趋近 $\Delta S_{\cut}=0.7187\text{ nat}$，而固定粗步长 $n=80$（$\gamma_m h=1.6$）则出现显著频闪伪影（$\Delta S_m=1.0256\text{ nat}$，偏差 $0.138\text{ nat}$）。
+
+图~\ref{fig:act2_firewall} 全面验证了定理~\ref{thm:zeno_firewall}。在 $\beta\in\{0.0,0.5,1.2,2.0\}$ 上，精确断键恒等式~\eqref{eq:bond_severing} 误差 $\le 1.55\times 10^{-15}$，在 $\beta=0.5$ 给出 $\Delta E_{\cut}=0.8374$（$2.780\,\Delta E_{O_1}$，$\Delta S_{\cut}=0.1988\text{ nat}$），在 $\beta=1.2$ 给出 $\Delta E_{\cut}=1.5430$（$2.655\,\Delta E_{O_1}$，$\Delta S_{\cut}=0.7187\text{ nat}$），在 $\beta=2.0$ 给出 $\Delta E_{\cut}=1.8593$（$2.554\,\Delta E_{O_1}$，$\Delta S_{\cut}=1.0793\text{ nat}$）。在 $\Delta t=4.0, \beta=1.2$ 主扫描中，强测量将有向信号压低至 $\Sigma_{1\to 2}(32)/\Sigma_{1\to 2}(0)=5.18\times 10^{-4}$，并在 $\gamma_m=\infty$ 极限达精确因果截断（$\Sigma_{1\to 2}=3.55\times 10^{-16}$，$A_{1\to 2}=1.11\times 10^{-16}$，$\Sigma_{2\to 1}=0.0$）。然而在 $\gamma_m=1.0$ 处，反芝诺加热制造出高达原始无屏蔽尾迹 $18.18$ 倍的自污染峰（$A_{m\to 2}=0.07097$ 对比 $A_{1\to 2}(0)=0.00390$），伴随 $\Delta E_m=2.9116=5.01\,\Delta E_{O_1}$ 与 $\Delta S_m=1.768\text{ nat}$ 的剧烈加热。与此同时，$D_{\nf}(\gamma_m)$ 先由 $0.1135$（$\gamma_m=0$）跌至反芝诺谷底 $0.00209$（$\gamma_m=4.0$），再反弹回先存关联地板 $D_{\nf}(\infty)=0.00619$（谷底与地板之比 $0.338$；$\Delta t=8.0$ 对照亦呈现由 $0.00144$ 反弹至 $0.00608$ 的同类结构），而 $\gamma_m=\infty$ 断键淬火自身亦在 $\Delta t=4.0$ 与 $\Delta t=8.0$ 分别激起 $A_{m\to 2}=0.00649$ 与 $0.00849$ 的冲击波。以测量切开共享介质不仅无法免费恢复隔离，反而以更大的局域热力学冲击波取代了 $O_1$ 的原有尾迹，且始终无法抹除跨切口的先存关联。
+
+% ============================================================================
+\section{测量诱导的剩余转译、\texorpdfstring{$U(1)$}{U(1)} 断纠缠引理与通信账单}\label{sec:remainder_translation}
+
+芝诺防火墙无法低代价抹除共享剩余，自然引出第三幕（合）：不再在 $O_1$ 与 $O_2$ 之间阻断尾迹，而是允许 $U_1\to V(\Delta t)\to U_2$ 完整幺正演化，考察第三位观察者 $O_m$ 在 $t=\Delta t$ 测量介质子集 $A_m\subseteq M$（规模 $N_m$）并广播经典结果 $k$，能否将介质中的物理剩余转译为 $S_1$ 与 $S_2$ 之间的条件量子纠缠~\cite{Verstraete2004,Popp2005,Li2018,Skinner2019,Fisher2023}。
+
+将双探针初始化于严格可分乘积态 $|+_x,+_x\rangle_{S_1 S_2}$（$|+_x\rangle=(|0\rangle+|1\rangle)/\sqrt{2}$，$C=0$），对 $|+_x,+_x\rangle\langle +_x,+_x|_{S_1 S_2}\otimes\rho_M^{(\beta)}$ 施加 $U_2 V(\Delta t)U_1$。紧随 $O_2$ 于 $t=\Delta t$ 脱耦之后，$O_m$ 对子集 $A_m$ 执行局域投影测量 $\{\Pi_k\}$，以概率 $p_k$ 获结果 $k$ 并制备条件双比特态 $\rho_{S_1 S_2}^{(k)}$，随后广播结果 $k$，其经典通信代价由香农熵 $H(K)=-\sum_k p_k\log_2 p_k$（单位：比特）刻画。转译纠缠以结果平均的 Wootters 纠缠度~\cite{Wootters1998} $\bar{C}\equiv\sum_k p_k C(\rho_{S_1 S_2}^{(k)})$ 及平均最优 Horodecki CHSH 得分~\cite{CHSH1969,Horodecki1995} $\bar{S}_{\CHSH}\equiv\sum_k p_k S_{\CHSH}(\rho_{S_1 S_2}^{(k)})$ 度量。由于标准两比特纠缠度公式中的双重矩阵开方会将严格可分态上的 $\mathcal{O}(10^{-16})$ 浮点舍入放大至 $\sqrt{\epsilon_{\mathrm{mach}}}\sim 10^{-8}$，我们在计算 $C(\rho_{S_1 S_2}^{(k)})$ 之前先实施精确线性厄米 Peres--Horodecki 部分转置（PPT）门控~\cite{Peres1996,Horodecki1996}（$\lambda_{\min}(\rho^{T_2})<-10^{-13}$），确保一切可分分支严格归零。
+
+\subsection{\texorpdfstring{$U(1)$}{U(1)} 同轴赤道断纠缠不可行引理}
+
+对于零净守恒荷键能耦合，全局 $U(1)$ 守恒对键 $(5,6)$ 上的局域测量基底施加了精确的代数筛选规则。
+
+\begin{lemma}[$U(1)$ 同轴赤道断纠缠不可行引理]\label{lem:u1_disentangle}
+设两探针经由式~\eqref{eq:U_bond} 的键能耦合门作用于初始化于任意热态 $\rho_M^{(\beta)}$ 的 $U(1)$ 守恒链式~\eqref{eq:HM} 的键 $(1,2)$ 与 $(5,6)$。若 $O_m$ 对余链 $M\setminus\{5,6\}$ 施加计算 $Z$ 基测量（得结果 $z_{\rest}$ 与局域荷 $q_{\rest}$），在活跃奇宇称逻辑 DFS 扇区 $n_{56}=1$（$\mathrm{span}\{|01\rangle,|10\rangle\}$）上定义逻辑泡利算符 $\hat{X}_{56}^L\equiv\hat{B}_{56}=|01\rangle\langle 10|+|10\rangle\langle 01|$ 与 $\hat{Y}_{56}^L\equiv i(|10\rangle\langle 01|-|01\rangle\langle 10|)$，则：
+\begin{enumerate}
+\item 测得 $z_{\rest}$ 将键 $(5,6)$ 的条件态钉死在局域荷 $n_{56}\in\{0,1,2\}$ 的分块对角混合态上，消去全部跨荷相干；在偶宇称死核（$n_{56}\in\{0,2\}$，即 $z_5=z_6$）上，$U_2^{\mathrm{bond}}$ 退化为恒等算符，恒有 $C_{\dead}\equiv 0$。
+\item 键 $(5,6)$ 上的任意同轴赤道乘积基测量——即 $|\phi,\phi\rangle$ 或 $|\phi,\phi+\pi\rangle$（$\phi\in[0,2\pi)$，包含 $Z_{\rest}+X_5 X_6$ 与 $Z_{\rest}+Y_5 Y_6$）——在活跃扇区 $n_{56}=1$ 上均精确投影至 $\hat{X}_{56}^L=\hat{B}_{56}$ 的本征态 $\frac{1}{\sqrt{2}}(|01\rangle\pm|10\rangle)$，从而将 $U_2^{\mathrm{bond}}$ 约化为 $S_2$ 上的纯局域 $Z$ 相位门，在全温区与一切延迟下严格断纠缠：$\bar{C}\equiv 0$。
+\item 相反，正交赤道基 $Z_{\rest}+X_5 Y_6$ 将 $n_{56}=1$ 投影至与 $\hat{B}_{56}$ 相互无偏的 $\hat{Y}_{56}^L$ 本征态，重新开启剩余转译，并对任意单一总荷扇区 $Q$ 内的纯态（特别是 $\beta=\infty$ 基态）精确恢复全链 $Z$ 基转译纠缠。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+由 $[H_M,\hat{Q}_M]=[U_1^{\mathrm{bond}},\hat{Q}_M]=[U_2^{\mathrm{bond}},\hat{Q}_M]=0$，初始吉布斯态 $\rho_M^{(\beta)}=\sum_Q w_Q\rho_M^{(Q)}$ 在演化中不混合不同总荷扇区 $Q$。对 $M\setminus\{5,6\}$ 投影得 $|z_{\rest}\rangle$（荷 $q_{\rest}$）后，每个 $Q$ 扇区内键 $(5,6)$ 的局域荷唯一锁定为 $n_{56}=Q-q_{\rest}\in\{0,1,2\}$，消除了不同 $n_{56}$ 子空间间的全部非对角相干。在死核 $n_{56}\in\{0,2\}$ 上，$\hat{B}_{56}|00\rangle=\hat{B}_{56}|11\rangle=0$，故 $U_2^{\mathrm{bond}}=\id$ 使 $S_2$ 与 $S_1$ 完全脱耦（$C_{\dead}\equiv 0$）。在活跃子空间 $n_{56}=1$ 上，对任意同轴赤道乘积态 $|\phi,\phi\rangle=\frac{1}{2}(|0\rangle+e^{i\phi}|1\rangle)^{\otimes 2}$ 施加 $\hat{P}_{\odd}(5,6)$ 得 $\frac{1}{2}e^{i\phi}(|01\rangle+|10\rangle)=\frac{1}{\sqrt{2}}e^{i\phi}|+_{X,L}\rangle_{56}$，对 $|\phi,\phi+\pi\rangle$ 投影则得 $|-_{X,L}\rangle_{56}$。因 $\hat{B}_{56}|\pm_{X,L}\rangle_{56}=\pm|\pm_{X,L}\rangle_{56}$，测量左矢满足 $\langle\pm_{X,L}|_{56}\,U_2^{\mathrm{bond}}(\theta)=e^{\mp i\theta\sigma_{S_2}^z}\otimes\langle\pm_{X,L}|_{56}$：$U_2^{\mathrm{bond}}$ 坍缩为 $S_2$ 上的纯局域幺正门，故所有分支上 $S_1,S_2$ 严格可分（$\bar{C}\equiv 0$）。
+
+对第 3 条，考虑单一总荷扇区 $Q$ 内的任意纯初态（如 $\beta=\infty$ 基态）：固定 $z_{\rest}$ 唯一锁定 $n_{56}=Q-q_{\rest}$，不混入死核。在 $n_{56}=1$ 分支上，将 $U_2$ 前的归一化纯态按 $\hat{X}_{56}^L$ 本征基展开为 $\sum_{s_1\in\{0,1\}}|s_1\rangle_{S_1}(u_{s_1}|+_{X,L}\rangle+v_{s_1}|-_{X,L}\rangle)$，其 $U_2$ 前纠缠度为 $C_{S_1,56}^{(\mathrm{pre})}=2|u_0 v_1-u_1 v_0|$。施加 $U_2^{\mathrm{bond}}(\theta)$（$S_2$ 初态为 $|+_x\rangle_{S_2}$）并将 $(5,6)$ 投影至任意归一化逻辑态 $|b\rangle=\alpha|+_{X,L}\rangle+\beta|-_{X,L}\rangle$，得未归一化 $2\times 2$ 振幅矩阵
+\begin{equation}\notag
+C^{(b)} = \frac{1}{\sqrt{2}}\begin{pmatrix} u_0 & v_0 \\ u_1 & v_1 \end{pmatrix} \begin{pmatrix} \alpha^* & 0 \\ 0 & \beta^* \end{pmatrix} \begin{pmatrix} e^{-i\theta} & e^{i\theta} \\ e^{i\theta} & e^{-i\theta} \end{pmatrix},
+\end{equation}
+其行列式为 $\det C^{(b)}=-i\sin(2\theta)\,\alpha^*\beta^*(u_0 v_1-u_1 v_0)$。故单分支满足 $p_b\,C(|\psi_{S_1 S_2}^{(b)}\rangle)=2|\det C^{(b)}|=|\sin(2\theta)|\,|\alpha||\beta|\,C_{S_1,56}^{(\mathrm{pre})}$，对 $n_{56}=1$ 上的一对正交归一逻辑基 $\{|b_+\rangle,|b_-\rangle\}$ 求和立得
+\begin{equation}\label{eq:det_concurrence}
+\sum_{b\in\{b_+,b_-\}} p_b\, C(|\psi_{S_1 S_2}^{(b)}\rangle) = |\sin(2\theta)|\bigl(2|\alpha||\beta|\bigr) C_{S_1,56}^{(\mathrm{pre})}.
+\end{equation}
+同轴基（$|\alpha||\beta|=0$）严格归零；而 $\hat{Z}_{56}^L$--$\hat{Y}_{56}^L$ 大圆上任意与 $\hat{X}_{56}^L$ 相互无偏的基底（$|\alpha|=|\beta|=1/\sqrt{2}$，含全链 $Z$ 基与 $Z_{\rest}+X_5 Y_6$，后者乘积态 $|+_x,\pm_y\rangle$ 投影至 $|\mp_{Y,L}\rangle_{56}$）在任意 $\theta$ 下均精确给出相同纠缠 $|\sin(2\theta)|\,C_{S_1,56}^{(\mathrm{pre})}$（于 $\theta=\pi/4$ 饱和）。在有限温 $\beta<\infty$ 下，多 $Q$ 扇区热混合使固定 $z_{\rest}$ 混入死核 $n_{56}\in\{0,2\}$：$Z$ 基读出将死核干净分离至独立零纠缠分支，而 $X_5 Y_6$ 本征态同时交叠 $n_{56}=1$ 与死核，将可分死核噪声叠加进每个条件分支，故 $\bar{C}_{XY}<\bar{C}_Z$。
+\end{proof}
+
+\subsection{类空先存纠缠收割地板与三幕先存关联统一}
+
+在 $\Delta t=0$（$\Xi=0$）处施加精确 PPT 门控校验，揭示了一项贯通全文三幕的结构性物理机制。
+
+\begin{corollary}[类空先存纠缠收割地板与三幕先存关联统一]\label{cor:spacelike_harvest}
+在低温平衡热态 $\rho_M^{(\beta)}$ 的有限相互作用 $U(1)$ 守恒链（键能耦合）上，即便两探针处于严格类空间隔（$\Delta t=0,\ \Xi=0$）且任意部分链测量（$N_m<L$）以及高温或无相互作用对照均严格无纠缠，全链投影测量（$N_m=L$）仍可收割内嵌于介质中的先存空间纠缠~\cite{Reznik2003,PozasKerstjens2015}，形成严格非零的类空收割地板 $\bar{C}(0,L)>0$；一旦 $O_1$ 的动力学剩余穿过光锥（$\Xi>1$），因果输运即将该类空地板放大逾两个数量级。
+\end{corollary}
+
+\begin{proof}
+在 $\Delta t=0$ 处，$U_1^{\mathrm{bond}}$ 与 $U_2^{\mathrm{bond}}$ 作用于互不相交的键而严格对易，两观察者之间无任何因果信号传递。由于低温相互作用吉布斯态 $\rho_M^{(\beta)}$ 跨链携带着先存多体量子纠缠，对全链施加 $N_m=L$ 局域投影读出~\cite{Verstraete2004,Popp2005}可在热关联长度足以跨越间距 $d$ 时将其局域化为 $S_1 S_2$ 上的条件非正部分转置（NPT）分支。丢弃部分未测格点（$N_m<L$）或升温会将该微弱先存纠缠冲刷进可分球内，而等待至 $\Xi>1$ 后，$O_1$ 的相干动力学尾迹抵达 $(x_2,x_2+1)$ 并远超先存收割地板。
+\end{proof}
+
+在 $L=8$ 开放边界弱阻挫混沌链（键能耦合，$d=4$）的 $\Delta t=0$ 处，全部部分链测量（$N_m\le 6$）均得 $\bar{C}=0$，且全链 $Z$ 基测量在可积 XX 链（$\beta=2.0$）以及混沌链 $\beta\le 1.2$ 上亦严格归零；但在 $\beta=2.0$ 混沌链上，全链 $Z$ 基读出（$N_m=8$）呈现 $\bar{C}(0,8)=4.760\times 10^{-4}$（$24/256$ 分支为 NPT，最大负性 $1.63\times 10^{-3}$），在 $\beta=\infty$ 处升至 $4.711\times 10^{-3}$（最大负性 $8.24\times 10^{-3}$），跨光锥至 $\Delta t=6.0$ 后放大 $562.7$ 倍至 $\bar{C}(6,8)=0.2678$。该类空收割地板与第~\ref{sec:causal_asymmetry} 节的初始不可因式分解度 $D_{\nf}(0)>0$ 以及第~\ref{sec:zeno_firewall} 节中芝诺防火墙无法抹除的反弹地板 $D_{\nf}(\infty)=0.00619$ 物理同源：内嵌于有限链平衡热态中的先存关联在零延迟下已然存在，无法被局域中点芝诺防火墙清除，并可在因果尾迹抵达之前被全链测量收割，而在光锥穿过后被动力学剩余放大逾两个数量级。
+
+\subsection{空间覆盖门槛、反向 \texorpdfstring{$Z\leftrightarrow X$}{Z<->X} 基底反转与广延通信账单}
+
+\begin{theorem}[无信号转译、空间门槛、双耦合反向 $Z\leftrightarrow X$ 基底反转与广延通信账单]\label{thm:remainder_translation}
+在 $U(1)$ 守恒链式~\eqref{eq:HM} 的剩余转译协议下：
+\begin{enumerate}
+\item \emph{无信号平均态守恒与空间覆盖门槛}：对任意测量子集 $A_m$ 与局域投影基 $\{\Pi_k\}$，均恒有 $\sum_k p_k\rho_{S_1 S_2}^{(k)}\equiv\rho_{S_1 S_2}^{\uncond}$，且无条件两探针态严格可分（$C_{\uncond}=0$）。在光锥内部（$L=8$ 混沌链，$\beta=2.0, \Delta t=4.0$），仅测中点（$N_m=2, A_m=\{3,4\}$）转译纠缠严格为零，覆盖扩展至 $N_m\ge 4$（$L/2$）后开启非零转译（$\bar{C}>0$）；且在晚时阶段，混沌多体置乱较自由费米子色散保留显著更多的可转译剩余。
+\item \emph{双耦合相反的有限温 $Z\leftrightarrow X$ 基底反转与分耦合热纠缠猝死}：在 $\beta=\infty$ 下，自旋交换与键能两类耦合均明确越过 CHSH 贝尔界（$\bar{S}_{\CHSH}>2$）。随温度升高，两类耦合呈现方向完全相反的最优测量基底反转：
+\begin{itemize}
+\item 自旋交换耦合由 $\beta=\infty$ 的 $\bar{C}_X>\bar{C}_Z$ 反转为有限温（$\beta=1.2$）的 $\bar{C}_Z>\bar{C}_X$，原因在于全局 $X$ 基宇称解码对热激发的奇荷扇区极为脆弱，而 $Z$ 基测量直接追踪局域守恒荷。
+\item 键能耦合反向由 $\beta=\infty$ 的 $\bar{C}_Z>\bar{C}_X$ 反转为中等温度（$\beta=0.7$）的 $\bar{C}_X>\bar{C}_Z$，原因在于 $Z$ 基投影触发死核截断 $n_{56}\in\{0,2\}$（引理~\ref{lem:u1_disentangle}），而全链 $X$ 基测量避免局域荷钉死并保留跨荷相干。
+\end{itemize}
+两类耦合分别在各自阈值发生热纠缠猝死（ESD）~\cite{Yu2009}（自旋交换耦合在 $\beta\le 0.5$，键能耦合在 $\beta\le 0.3$）；而键能耦合上的 1 比特 $Z/X$ 宇称或总荷 $\hat{Q}_M$ 粗粒化测量在全温区均严格归零。
+\item \emph{广延经典通信账单}：在固定间距 $d=4$、延迟 $\Delta t=4.0$ 与有限温 $\beta=0.7$ 下，以全链 $Z$ 基测量转译混沌链键能剩余需要广延经典广播熵 $H_Z(K)=\Theta(L)$，其单格点熵密度 $H_Z(K)/L$ 坍缩至与 $L$ 无关的热力学常数。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+对第 1 条，由完备性 $\sum_k\Pi_k=\id_{A_m}$ 立得 $\sum_k p_k\rho_{S_1 S_2}^{(k)}=\sum_k\Tr_M[(\id_{S_1 S_2}\otimes\Pi_k\otimes\id_{M\setminus A_m})\rho_{S_1 S_2 M}]=\Tr_M[\rho_{S_1 S_2 M}]=\rho_{S_1 S_2}^{\uncond}$。在物理机制上，$O_1$ 的尾迹在 $\Delta t$ 内铺展至全链，丢弃过多未测补集会将大量介质纠缠排入被忽略环境；在 $L=8, d=4$ 构型中，$N_m=4$（$A_m=\{2,3,4,5\}$）既是半链 $L/2$，也是同时接触两探针键 $(1,2)$ 与 $(5,6)$ 的最小连续中段子集，条件分支由此首次跨出可分区。对第 2 条，自旋交换耦合在 $\beta=\infty$ 处处于单一 $Q=L/2$ 扇区且具备全局自旋反转对称，使 $X$ 基相干占优；升温后奇偶 $Q$ 扇区热混合洗去全局 $X$ 宇称相干而保留局域 $Z$ 占据关联，导致 $X\to Z$ 反转。相反，键能耦合在 $\beta\approx 0.7$ 时大量布居 $n_{56}\in\{0,2\}$ 死核，由引理~\ref{lem:u1_disentangle}(1) 在 $Z$ 基测量下直接归零；而全链 $X$ 基测量与 $\hat{Q}_M$ 不对易，将 $n_{56}=1$ 与 $n_{56}\in\{0,2\}$ 相干叠加，从而在中等高温区挽救残余纠缠，直至热噪声将所有分支推入可分球（ESD）~\cite{Yu2009}。对键能耦合施加 1 比特宇称或总荷粗粒化会忽略至少 $L-\mathcal{O}(\log L)$ 个自由度，全部条件分支均坍缩至可分区。对第 3 条，作用于 $|+_x,+_x\rangle_{S_1 S_2}$ 的键能耦合门 $U_1^{\mathrm{bond}}(\theta)$ 与 $U_2^{\mathrm{bond}}(\theta)$ 在求偏迹后对介质诱导随机幺正（保单位）信道，而 $V(\Delta t)$ 为幺正演化；由保单位 CPTP 信道不减冯·诺依曼熵得 $S_{\mathrm{bits}}(\rho_M^{\post,12})\ge S_{\mathrm{bits}}(\rho_M^{(\beta)})=S_{\mathrm{th}}(\beta)/\ln 2$，再叠加 $Z$ 基投影测量不减熵，立得严格不等式链 $H_Z(K)\ge S_{\mathrm{bits}}(\rho_M^{\post,12})\ge S_{\mathrm{th}}(\beta)/\ln 2$；结合上界 $H_Z(K)\le L$，故 $H_Z(K)/L$ 收敛至严格为正的 $\mathcal{O}(1)$ 比特/格点常数。
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_stage22c.pdf}
+\caption{一维 $U(1)$ 守恒共享链上的测量诱导剩余转译（引理~\ref{lem:u1_disentangle}、推论~\ref{cor:spacelike_harvest} 与定理~\ref{thm:remainder_translation}）。(a) $\beta=2.0$（$L=8, d=4$，键能耦合）光锥与空间覆盖图谱：$N_m\le 2$ 严格归零，$N_m=4$ 开启转译（$\Delta t=4$ 处 $\bar{C}=0.0777$），全链 $N_m=8$ 展现 $\Delta t=0$ 处类空收割地板 $4.760\times 10^{-4}$ 跨光锥至 $\Delta t=6$ 暴涨 $562.7$ 倍至 $0.2678$，晚时 $\Delta t=10$ 混沌链保剩较可积 XX 高 $2.61$ 倍。(b) 引理~\ref{lem:u1_disentangle} 验证：$Z_{\rest}+X_5 X_6$、$Z_{\rest}+Y_5 Y_6$ 与 $Z$ 基死核均严格归零，而 $Z_{\rest}+X_5 Y_6$ 在 $\beta=\infty$ 精确恢复全链 $Z$ 基纠缠（$0.30259$，偏差 $2.41\times 10^{-10}$）。(c) 双耦合相反有限温 $Z\leftrightarrow X$ 基底反转（自旋交换耦合 $(1,6), d=5$ 在 $\beta=1.2$ 处 $Z/X=3.63$ 倍；键能耦合 $(1,5), d=4$ 在 $\beta=0.7$ 处 $X/Z=3.09$ 倍），灰色阴影区标示双耦合完全 ESD 区间 $\beta\le 0.3$（其中自旋交换耦合在 $\beta\le 0.5$ 已归零）。(d) $L=6,8,10$（$d=4, \Delta t=4.0, \beta=0.7$）的广延经典通信账单 $H_Z(K)/L=[0.8960, 0.9028, 0.8965]\text{ 比特/格点}$ 及 $L=10, d=4$ 处 $10.50$ 倍的 $X/Z$ 反转放大。}
+\label{fig:act3_translation}
+\end{figure}
+
+图~\ref{fig:act3_translation} 展示了精确数值验证结果。全配置下无信号平均误差 $\le 1.78\times 10^{-15}$，无条件探针纠缠度恒为 $C_{\uncond}=0.0$。针对引理~\ref{lem:u1_disentangle}，$Z_{\rest}+X_5 X_6$、$Z_{\rest}+Y_5 Y_6$ 与全链 $Z$ 基死核在 $\beta\in\{\infty,2.0,1.2,0.7,0.5\}$ 上均严格归 $0.0$，而 $Z_{\rest}+X_5 Y_6$ 在 $\beta=\infty$ 精确恢复 $\bar{C}=0.30259$（与全链 $Z$ 基仅差 $2.41\times 10^{-10}$）。在 $L=8, d=4, \beta=2.0$ 的光锥扫描中，$N_m=2$ 在 $\Delta t=4.0$ 为 $0.0$，$N_m=4$ 开启至 $\bar{C}=0.0777$，$N_m=8$ 从 $\Delta t=0$ 的类空收割地板 $4.760\times 10^{-4}$ 跨光锥至 $\Delta t=6.0$ 放大 $562.7$ 倍至 $0.2678$；在晚时 $\Delta t=10.0, N_m=8$ 上，混沌链保剩能力为可积 XX 链的 $2.61$ 倍（$0.1823$ 对比 $0.0699$）。在 $L=8$ 开放边界链的 $\Delta t=4.0$ 温度扫描中（键能耦合位于 $(1,5), d=4$，自旋交换耦合位于 $(1,6), d=5$），$\beta=\infty$ 处两类耦合均违背 CHSH 界（自旋交换 $\bar{S}_{\CHSH}=2.359$，键能 $2.172$）；自旋交换耦合由 $\beta=\infty$ 的 $\bar{C}_X=0.5784>\bar{C}_Z=0.4126$ 反转为 $\beta=1.2$ 处的 $\bar{C}_Z/\bar{C}_X=3.63$（$0.1014$ 对比 $0.0279$），而键能耦合反向由 $\beta=\infty$ 的 $\bar{C}_Z=0.3026>\bar{C}_X=0.2878$ 反转为 $\beta=0.7$ 处的 $\bar{C}_X/\bar{C}_Z=3.09$（$0.02068$ 对比 $0.00668$）。在固定间距 $d=4, \Delta t=4.0$ 上将链长增至 $L=10$ 后，键能耦合的 $X/Z$ 反转比进一步放大至 $10.50$ 倍（$0.002174$ 对比 $0.000207$）；而在更长间距 $L=10, d=6, \Delta t=6.0$ 上，$\beta=0.7$ 受有限热关联长度压制（$\bar{C}_Z=2.49\times 10^{-5},\ \bar{C}_X=0.0$），未出现 $X>Z$ 反转。热纠缠猝死方面，自旋交换耦合在 $\beta\le 0.5$ 即双基归零，键能耦合在 $\beta=0.5$ 尚存微弱 $X$ 基残余（$0.00367$），至 $\beta\le 0.3$ 双基全部归零；键能耦合的全部 1 比特宇称与总荷粗粒化在全温区均为 $0.0$。最后，跨 $L\in\{6,8,10\}$（$d=4, \Delta t=4.0, \beta=0.7$），经典广播熵密度紧密坍缩至 $H_Z(K)/L=[0.8960, 0.9028, 0.8965]\text{ 比特/格点}$（极差仅 $0.0068\text{ 比特/格点}$），印证了广延经典通信账单。
+
+% ============================================================================
+\section{实验可检验特征、三部曲综合与结论}\label{sec:discussion}
+
+\subsection{面向 8--12 比特量子处理器的三项可检验特征}
+
+由于引理~\ref{lem:xx_vacuum}--\ref{lem:u1_disentangle}、推论~\ref{cor:spacelike_harvest} 与定理~\ref{thm:fdt_eth}--\ref{thm:remainder_translation} 的全部阈值与标度律均由无量纲相对比决定，且在 $L=6\text{--}8$ 处即清晰显现，三幕特征原则上均可借助数字 Trotter 化门线路与中段测量在 8--12 比特超导或离子阱处理器上直接检验（物理比特预算见表~\ref{tab:qubits}）：
+\begin{enumerate}
+\item \emph{光锥因果不平权与 $1/L$ 永久热漂移（引理~\ref{lem:xx_vacuum} 与定理~\ref{thm:fdt_eth}）}：在 $L=6\text{--}8$ 的 XXZ 链耦合双探针（总计 8--10 比特；若仅测边缘量 $A_{\caus}$ 与 $\Sigma_{1\to 2}$ 可复用单颗重置探针降至 7--9 比特，完整 $D_{\nf}$ 层析需 2 颗探针）上，制备极化真空即可直接检验 $|G|$ 领先于 $|G|^2$ 的双级光锥；结合随机热纯态或浅层变分热态制备，可分辨 $\beta=0$ 零不平权边界、$h_z=0$ 下自旋交换耦合的对称性屏蔽与键能耦合的纯热能尾迹，以及 $L=6\to 8$ 的 $1/L$ 漂移下降。
+\item \emph{反芝诺自污染峰与断键冲击波（定理~\ref{thm:zeno_firewall}）}：在 $L=6\text{--}8$ 自旋链的中点双格点施加重复中段 $Z$ 基测量（或可重置辅助比特退相干，总计 8--10 比特），既可观测高测量率下 $\Sigma_{1\to 2}$ 的截断，又可分辨中等速率 $\gamma_m\sim J$ 处逾 $10$ 倍的反芝诺自污染峰 $A_{m\to 2}$ 及强芝诺断键冲击波。
+\item \emph{$U(1)$ 同轴赤道断纠缠与反向 $Z\leftrightarrow X$ 基底反转（引理~\ref{lem:u1_disentangle} 与定理~\ref{thm:remainder_translation}）}：在 $L=6\text{--}8$ 链完成 $U_2 V(\Delta t)U_1$ 后实施单次全链投影读出（总计 8--10 比特），可直接检验 $Z_{\rest}+X_5 X_6$ / $Z_{\rest}+Y_5 Y_6$ 严格断纠缠与 $Z_{\rest}+X_5 Y_6$ 纠缠复活的鲜明对比，以及自旋交换与键能两类耦合相反的有限温 $Z\leftrightarrow X$ 反转。
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{三项共享介质特征在近中期超导或离子阱处理器上的物理比特预算（时间演化 $V(\Delta t)$ 与自旋交换/键能耦合门通过数字 Trotter 化门线路实现，中点防火墙采用中段重置测量或可重置辅助比特；第 1 行中复用单探针仅测边缘量 $A_{\caus}/\Sigma_{1\to 2}$，完整 $D_{\nf}$ 层析需 2 颗探针）。}
+\label{tab:qubits}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.16\linewidth}p{0.22\linewidth}p{0.17\linewidth}p{0.13\linewidth}@{}}
+\toprule
+实验特征 & 介质链 $M$ & 探针与读出 & 中段操控 & 总计 \\
+\midrule
+1. 光锥尾迹与 $1/L$ 漂移 & 6--8（$L=6\text{--}8$ XXZ） & 2（$S_1,S_2$；复用可为 1） & 无 & 8--10（复用 7--9） \\
+2. 芝诺防火墙与反芝诺峰 & 6--8（$L=6\text{--}8$ XXZ） & 2（$S_1,S_2$ 层析） & 中点 $Z$ 基中段重置 & 8--10 \\
+3. $U(1)$ 禁行与 $Z\leftrightarrow X$ 反转 & 6--8（$L=6\text{--}8$ XXZ） & 2（$S_1,S_2$）+ 全链读出 & $O_2$ 后单次全链读出 & 8--10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{三部曲概念综合与诠释边界}
+
+文献~1、文献~2 与本文在标准线性量子力学与局域 CPTP 动力学内闭合了一条完整的无绝对尺度递进链条：
+\begin{itemize}
+\item \emph{文献~1（单有限观察者）}~\cite{Bronstein2026a} 移除经典无穷大仪器的理想化，表明守恒律放大、自主时钟反作用与热力学记忆稳定性完全由观察者--系统无量纲相对资源比（$\eta_{\mathrm{QRF}}, \Pi_{\mathrm{br}}, \Pi_{\mathrm{flip}}, \Pi_\beta$）支配。
+\item \emph{文献~2（私有隔离热浴下的多观察者）}~\cite{Bronstein2026b} 将该框架推广至顺序共识、维格纳的朋友逆转与无检测漏洞扩展维格纳的朋友场景，在保持双实验室信道因式分解（$\Lambda_{AB}=\Lambda_A\otimes\Lambda_B$）的前提下，锁定了弱者瓶颈、向上解锁势垒、芝诺--维格纳互补律与局域友好性操作性相界。
+\item \emph{文献~3（共享局域介质，本文）} 移除最后一项“私有隔离热浴”的理想化，证明共处于同一有限局域介质中的观察者服从严格的\emph{操作代价守恒}：听任自然演化，$O_1$ 的介入留下因果尾迹与 $\mathcal{K}(\beta)/L$ 永久热漂移（第~\ref{sec:causal_asymmetry} 节）；试图用芝诺防火墙切开介质，则招致不可约断键能量账单 $-\langle H_{\hop,\cut}\rangle_\beta$、$18.18$ 倍反芝诺自污染灾变与先存关联反弹（第~\ref{sec:zeno_firewall} 节）；而改为在介入后测量介质以转译剩余，虽严格满足无信号平均态守恒，却受制于 $U(1)$ 断纠缠禁行律、热纠缠猝死以及广延经典通信账单 $H_Z(K)/L\approx 0.90\text{ 比特/格点}$（第~\ref{sec:remainder_translation} 节）。
+\end{itemize}
+
+三部曲的全部定理与数值验证均属于标准线性幺正演化与局域 CPTP 通道的数学推论，不引入任何自发坍缩假设、隐变量或引力假说。共享介质阶段给出的核心物理结论清晰而严厉：当多名有限观察者共享同一物理衬底时，联结“一”与“多”的物理剩余始终无法被免费消灭——局域测量只能将其在因果尾迹、热力学加热、先存关联地板与广延经典通信账本之间不断转译。
+
+\subsection{结论}
+
+移除私有热浴理想化后，一维 $U(1)$ 守恒共享自旋链上的顺序观察者动力学呈现出完整的“正—反—合”尺度相对性图景。自然共享演化服从一阶 $|G|$ 领先于二阶 $|G|^2$ 的双级光锥层级、$\beta=0$ 无限温 FDT 零不平权边界以及混沌链 FDT--ETH $1/L$ 永久热漂移；中点芝诺防火墙受精确断键恒等式 $-\langle H_{\hop,\cut}\rangle_\beta$、$18.18$ 倍反芝诺自污染灾变与先存关联地板 $D_{\nf}(\infty)>0$ 反弹的刚性约束；介入后介质测量则在无信号平均态守恒下，受控于 $U(1)$ 同轴赤道断纠缠不可行引理、跨光锥放大 $562.7$ 倍的类空先存纠缠收割地板、双耦合相反的有限温 $Z\leftrightarrow X$ 基底反转以及广延的 $\mathcal{O}(L)$ 经典通信账单。
+
+\paragraph{数据与代码可用性。}
+全部 3 套完全确定性（零随机种子）仿真脚本、已归档数值数据（通过 15 项自动化数值一致性检验）、2 份原样保留的中间诊断审计记录（\texttt{stage22b\_\allowbreak zeno\_\allowbreak firewall\_\allowbreak cost\_\allowbreak v1\_\allowbreak failed.json} 与 \texttt{stage22c\_\allowbreak remainder\_\allowbreak translation\_\allowbreak v1\_\allowbreak failed.json}）以及绘图脚本均公开于 \url{https://github.com/MoxBronstein/shared-medium-scale-relativity}，可通过 \texttt{reproduce.py} 一键验证或端到端复现。
+
+\begin{thebibliography}{99}
+
+\bibitem{Bronstein2026a}
+M.~Bronstein,
+Scale Relativity of Finite Quantum Observers: Conservation-Law Amplification, Autonomous Clock Backaction, and Local Thermodynamic Causality,
+Zenodo, \url{https://doi.org/10.5281/zenodo.25604910} (2026).
+
+\bibitem{Bronstein2026b}
+M.~Bronstein,
+Multi-Observer Scale Relativity: Conservation-Law Consensus, Finite-Resource Wigner's Friend, and Local Friendliness Phase Transitions,
+Zenodo, \url{https://doi.org/10.5281/zenodo.25628930} (2026).
+
+\bibitem{Zurek2009}
+W.~H. Zurek,
+Quantum Darwinism,
+Nat. Phys. \textbf{5}, 181 (2009).
+
+\bibitem{Bong2020}
+K.-W.~Bong, A.~Utreras-Alarc\'on, F.~Ghafari, Y.-C.~Liang, N.~Tischler, E.~G. Cavalcanti, G.~J. Pryde, and H.~M. Wiseman,
+A strong no-go theorem on the Wigner's friend paradox,
+Nat. Phys. \textbf{16}, 1199 (2020).
+
+\bibitem{Chiribella2009}
+G.~Chiribella, G.~M. D'Ariano, and P.~Perinotti,
+Theoretical framework for quantum networks,
+Phys. Rev. A \textbf{80}, 022339 (2009).
+
+\bibitem{Pollock2018}
+F.~A. Pollock, C.~Rodr\'iguez-Rosario, T.~Frauenheim, M.~Paternostro, and K.~Modi,
+Non-Markovian quantum processes: Complete framework and efficient characterization,
+Phys. Rev. A \textbf{97}, 012127 (2018).
+
+\bibitem{Milz2021}
+S.~Milz and K.~Modi,
+Quantum stochastic processes and quantum non-Markovian phenomena,
+PRX Quantum \textbf{2}, 030201 (2021).
+
+\bibitem{Lieb1972}
+E.~H. Lieb and D.~W. Robinson,
+The finite group velocity of quantum spin systems,
+Commun. Math. Phys. \textbf{28}, 251 (1972).
+
+\bibitem{Hastings2006}
+M.~B. Hastings and T.~Koma,
+Spectral gap and exponential decay of correlations,
+Commun. Math. Phys. \textbf{265}, 781 (2006).
+
+\bibitem{Bravyi2006}
+S.~Bravyi, M.~B. Hastings, and F.~Verstraete,
+Lieb--Robinson bounds and the generation of correlations and topological quantum order,
+Phys. Rev. Lett. \textbf{97}, 050401 (2006).
+
+\bibitem{Cheneau2012}
+M.~Cheneau, P.~Barmettler, D.~Poletti, M.~Endres, P.~Schau\ss, T.~Fukuhara, C.~Gross, I.~Bloch, C.~Kollath, and S.~Kuhr,
+Light-cone-like spreading of correlations in a quantum many-body system,
+Nature \textbf{481}, 484 (2012).
+
+\bibitem{Deutsch1991}
+J.~M. Deutsch,
+Quantum statistical mechanics in a closed system,
+Phys. Rev. A \textbf{43}, 2046 (1991).
+
+\bibitem{Srednicki1994}
+M.~Srednicki,
+Chaos and quantum thermalization,
+Phys. Rev. E \textbf{50}, 888 (1994).
+
+\bibitem{Rigol2008}
+M.~Rigol, V.~Dunjko, and M.~Olshanii,
+Thermalization and its mechanism for generic isolated quantum systems,
+Nature \textbf{452}, 854 (2008).
+
+\bibitem{DAlessio2016}
+L.~D'Alessio, Y.~Kafri, A.~Polkovnikov, and M.~Rigol,
+From quantum chaos and eigenstate thermalization to statistical mechanics and thermodynamics,
+Adv. Phys. \textbf{65}, 239 (2016).
+
+\bibitem{Vidmar2016}
+L.~Vidmar and M.~Rigol,
+Generalized Gibbs ensemble in integrable lattice models,
+J. Stat. Mech. (2016) 064007.
+
+\bibitem{Misra1977}
+B.~Misra and E.~C.~G. Sudarshan,
+The Zeno's paradox in quantum theory,
+J. Math. Phys. \textbf{18}, 756 (1977).
+
+\bibitem{Kofman2000}
+A.~G. Kofman and G.~Kurizki,
+Acceleration of quantum decay processes by frequent observations,
+Nature \textbf{405}, 546 (2000).
+
+\bibitem{Facchi2008}
+P.~Facchi and S.~Pascazio,
+Quantum Zeno dynamics: mathematical and physical aspects,
+J. Phys. A: Math. Theor. \textbf{41}, 493001 (2008).
+
+\bibitem{Li2018}
+Y.~Li, X.~Chen, and M.~P.~A. Fisher,
+Quantum Zeno effect and the many-body entanglement transition,
+Phys. Rev. B \textbf{98}, 205136 (2018).
+
+\bibitem{Skinner2019}
+B.~Skinner, J.~Ruhman, and A.~Nahum,
+Measurement-induced phase transitions in the dynamics of entanglement,
+Phys. Rev. X \textbf{9}, 031009 (2019).
+
+\bibitem{Fisher2023}
+M.~P.~A. Fisher, V.~Khemani, A.~Nahum, and S.~Vijay,
+Random quantum circuits,
+Annu. Rev. Condens. Matter Phys. \textbf{14}, 335 (2023).
+
+\bibitem{Verstraete2004}
+F.~Verstraete, M.~Popp, and J.~I. Cirac,
+Entanglement versus correlations in spin systems,
+Phys. Rev. Lett. \textbf{92}, 027901 (2004).
+
+\bibitem{Popp2005}
+M.~Popp, F.~Verstraete, M.~A. Mart\'in-Delgado, and J.~I. Cirac,
+Localizable entanglement,
+Phys. Rev. A \textbf{71}, 042306 (2005).
+
+\bibitem{Reznik2003}
+B.~Reznik,
+Entanglement from the vacuum,
+Found. Phys. \textbf{33}, 167 (2003).
+
+\bibitem{PozasKerstjens2015}
+A.~Pozas-Kerstjens and E.~Mart\'in-Mart\'inez,
+Harvesting correlations from the quantum vacuum,
+Phys. Rev. D \textbf{92}, 064042 (2015).
+
+\bibitem{Zanardi1997}
+P.~Zanardi and M.~Rasetti,
+Noiseless quantum codes,
+Phys. Rev. Lett. \textbf{79}, 3306 (1997).
+
+\bibitem{Lidar1998}
+D.~A. Lidar, I.~L. Chuang, and K.~B. Whaley,
+Decoherence-free subspaces for quantum computation,
+Phys. Rev. Lett. \textbf{81}, 2594 (1998).
+
+\bibitem{Kubo1966}
+R.~Kubo,
+The fluctuation--dissipation theorem,
+Rep. Prog. Phys. \textbf{29}, 255 (1966).
+
+\bibitem{Lindblad1976}
+G.~Lindblad,
+On the generators of quantum dynamical semigroups,
+Commun. Math. Phys. \textbf{48}, 119 (1976).
+
+\bibitem{Gorini1976}
+V.~Gorini, A.~Kossakowski, and E.~C.~G. Sudarshan,
+Completely positive dynamical semigroups of $N$-level systems,
+J. Math. Phys. \textbf{17}, 821 (1976).
+
+\bibitem{Landauer1961}
+R.~Landauer,
+Irreversibility and heat generation in the computing process,
+IBM J. Res. Dev. \textbf{5}, 183 (1961).
+
+\bibitem{Guryanova2020}
+Y.~Guryanova, N.~Friis, and M.~Huber,
+Ideal projective measurements have infinite resource costs,
+Quantum \textbf{4}, 222 (2020).
+
+\bibitem{Strang1968}
+G.~Strang,
+On the construction and comparison of difference schemes,
+SIAM J. Numer. Anal. \textbf{5}, 506 (1968).
+
+\bibitem{Wootters1998}
+W.~K. Wootters,
+Entanglement of formation of an arbitrary state of two qubits,
+Phys. Rev. Lett. \textbf{80}, 2245 (1998).
+
+\bibitem{CHSH1969}
+J.~F. Clauser, M.~A. Horne, A.~Shimony, and R.~A. Holt,
+Proposed experiment to test local hidden-variable theories,
+Phys. Rev. Lett. \textbf{23}, 880 (1969).
+
+\bibitem{Horodecki1995}
+R.~Horodecki, P.~Horodecki, and M.~Horodecki,
+Violating Bell inequality by mixed spin-$\frac{1}{2}$ states: necessary and sufficient condition,
+Phys. Lett. A \textbf{200}, 340 (1995).
+
+\bibitem{Peres1996}
+A.~Peres,
+Separability criterion for density matrices,
+Phys. Rev. Lett. \textbf{77}, 1413 (1996).
+
+\bibitem{Horodecki1996}
+M.~Horodecki, P.~Horodecki, and R.~Horodecki,
+Separability of mixed states: necessary and sufficient conditions,
+Phys. Lett. A \textbf{223}, 1 (1996).
+
+\bibitem{Yu2009}
+T.~Yu and J.~H. Eberly,
+Sudden death of entanglement,
+Science \textbf{323}, 598 (2009).
+
+\end{thebibliography}
+
+\end{document}

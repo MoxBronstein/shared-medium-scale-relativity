@@ -1,0 +1,594 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
+\setlength{\emergencystretch}{1.5em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\DFS}{\mathrm{DFS}}
+\newcommand{\LR}{\mathrm{LR}}
+\newcommand{\ETH}{\mathrm{ETH}}
+\newcommand{\FDT}{\mathrm{FDT}}
+\newcommand{\CHSH}{\mathrm{CHSH}}
+\newcommand{\Zeno}{\mathrm{Zeno}}
+\newcommand{\OBC}{\mathrm{OBC}}
+\newcommand{\PBC}{\mathrm{PBC}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\ESD}{\mathrm{ESD}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\caus}{\mathrm{caus}}
+\newcommand{\nf}{\mathrm{nf}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\eq}{\mathrm{eq}}
+\newcommand{\post}{\mathrm{post}}
+\newcommand{\hop}{\mathrm{hop}}
+\newcommand{\cut}{\mathrm{cut}}
+\newcommand{\uncond}{\mathrm{uncond}}
+\newcommand{\dead}{\mathrm{dead}}
+\newcommand{\rest}{\mathrm{rest}}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\occ}{\mathrm{occ}}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\even}{\mathrm{even}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\id}{\mathbb{I}}
+
+\title{\textbf{Shared-Medium Scale Relativity:\\ Causal Asymmetry, Zeno Firewalls, and Measurement-Induced Remainder Translation}}
+\author{Mox Bronstein}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When finite quantum observers interact sequentially with a single finite, local quantum many-body medium rather than private isolated baths, the physical wake left by the earlier intervention breaks channel factorization ($\Lambda_{12} \neq \Lambda_1 \otimes \Lambda_2$) and breaks observer equivalence. Extending a scale-free observer-relativity program with no absolute length, mass, or collapse-rate constants, we establish a three-act thesis--antithesis--synthesis framework on a one-dimensional $U(1)$-conserving spin chain supported by two lemmas, three theorems, one corollary, and high-precision small-scale numerical simulations. First, in the natural shared-medium regime (thesis), an exact single-excitation solution on the polarized XX vacuum shows first-order coherent leakage $|G|$ preceding second-order causal contamination $|G|^2$ across the Lieb--Robinson light cone; at infinite temperature ($\beta = 0$) unitality enforces zero marginal asymmetry ($A_{\caus} \equiv 0$) and zero directed bond signaling ($\Sigma_{1\to 2}^{\mathrm{bond}} \equiv 0$), whereas at finite temperature on a weakly frustrated chaotic chain, eigenstate thermalization and linear fluctuation--dissipation response yield a parameter-free permanent thermal drift $A_{\lin} \simeq \mathcal{K}(\beta)/L$ (verified to $\le 1.6\%$ at $L=12$). Second, attempting to restore observer isolation via a midpoint continuous-measurement Zeno firewall (antithesis) incurs an exact bond-severing energy bill $\Delta E_{\cut}(\beta) \equiv -\langle H_{\hop,\cut}\rangle_\beta$ ($2.655\,\Delta E_{O_1}$ at $\beta=1.2$), triggers an $18.18\times$ anti-Zeno self-contamination catastrophe at intermediate measurement rates $\gamma_m \sim J$, and exhibits a non-monotonic rebound of non-factorizability $D_{\nf}(\gamma_m)$ back to a pre-existing correlation floor $D_{\nf}(\infty) = 0.00619$. Third, measuring the medium after both probes interact and broadcasting the classical outcomes (synthesis) obeys exact no-signaling averaging, reveals a $U(1)$ coaxial equatorial disentanglement no-go lemma and a spacelike pre-existing entanglement-harvesting floor amplified $562.7\times$ across the light cone, induces opposite finite-temperature $Z \leftrightarrow X$ basis inversions for single-site exchange versus charge-neutral bond couplings ($3.63\times$ vs.\ $3.09\times$ at $L=8$, reaching $10.50\times$ at $L=10$), and demands an extensive classical communication bill $H_Z(K)/L \approx 0.90\text{ bit/site}$. Local measurements therefore cannot erase the shared-medium remainder for free; they can only translate it across thermodynamic, causal, and classical-communication ledgers.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction, Shared-Medium Model, and Consistency Requirements}\label{sec:intro}
+
+In Refs.~\cite{Bronstein2026a} (Paper~1) and~\cite{Bronstein2026b} (Paper~2), we developed a scale-free dynamical framework in which single-observer measurement fidelity, Quantum Darwinism redundancy~\cite{Zurek2009}, autonomous clock backaction, two-observer consensus, Wigner's friend reversibility, and Extended Wigner's Friend Local Friendliness (LF) thresholds~\cite{Bong2020} are determined solely by dimensionless relative resource ratios within standard linear quantum mechanics. Across both earlier studies, however, one key idealization remained intact: every finite-temperature bath or internal register was carried privately by a single observer and never shared across distinct observer interventions. Under that isolation assumption, bi-laboratory channels factorized identically ($\Lambda_{AB} = \Lambda_A \otimes \Lambda_B$; Paper~2, Lemma~2), guaranteeing observer equivalence and zero inter-laboratory wake.
+
+Real physical observers rarely occupy disjoint Hilbert spaces. They probe, heat, and measure overlapping regions of a single local quantum many-body medium---such as a spin chain, photonic waveguide, or condensed-matter substrate---whose memory propagates causally between interventions~\cite{Chiribella2009,Pollock2018,Milz2021}. Once two observers $O_1$ (acting at $t=0$) and $O_2$ (acting at $t=\Delta t$) couple sequentially to the same finite local medium $M$, the physical remainder (wake) deposited by $O_1$ propagates inside the Lieb--Robinson light cone~\cite{Lieb1972,Hastings2006,Bravyi2006,Cheneau2012}, breaks channel factorization ($\Lambda_{12} \neq \Lambda_1 \otimes \Lambda_2$), thermalizes in chaotic chains according to the eigenstate thermalization hypothesis (ETH)~\cite{Deutsch1991,Srednicki1994,Rigol2008,DAlessio2016} rather than relaxing to a generalized Gibbs ensemble (GGE)~\cite{Vidmar2016}, and breaks equivalence between the earlier and later observer.
+
+This raises three sharp operational questions governed purely by dimensionless ratios:
+\begin{enumerate}
+\item \emph{Thesis (Natural shared wake)}: How do coherent leakage, directed causal contamination, and unconditional marginal asymmetry scale with light-cone ratio $\Xi = v_{\LR}\Delta t/d$, inverse temperature $\beta J$, symmetry sector, and medium size $L$?
+\item \emph{Antithesis (Cutting the medium by measurement)}: Can a third agent $O_m$ restore observer isolation by inserting a continuous-measurement quantum Zeno firewall~\cite{Misra1977,Kofman2000,Facchi2008} between $O_1$ and $O_2$, and what thermodynamic heating, anti-Zeno self-contamination, and pre-existing correlation penalties does cutting the medium incur?
+\item \emph{Synthesis (Translating the remainder by measurement)}: Rather than blocking the wake, if $O_m$ measures a subset of the medium after both probes have coupled and broadcasts the classical outcome---connecting monitored many-body dynamics~\cite{Li2018,Skinner2019,Fisher2023}, localizable entanglement~\cite{Verstraete2004,Popp2005}, and entanglement harvesting~\cite{Reznik2003,PozasKerstjens2015}---under what symmetry, coverage, basis, and classical-communication conditions is the shared-medium remainder translated into conditional probe entanglement?
+\end{enumerate}
+
+Throughout this work, the term \emph{scale relativity} refers exclusively to the relativity of dimensionless observer--medium resource ratios within standard quantum mechanics, unrelated to fractal spacetime scale theories. Likewise, the operational dynamical regimes and threshold crossings analyzed below---separated by the causal light-cone front ($\Xi \sim 1$), spatial measurement coverage ($N_m \ge L/2$), thermal entanglement sudden death (ESD), and finite-temperature basis inversions---denote finite-size operational crossovers and sharp information-theoretic thresholds rather than thermodynamic free-energy non-analyticities.
+
+\subsection{One-Dimensional \texorpdfstring{$U(1)$}{U(1)}-Conserving Shared Spin Chain and Local Couplings}
+
+We model the shared medium $M$ as a one-dimensional chain of $L$ spin-$1/2$ sites with open boundary conditions ($\OBC$) or periodic boundary conditions ($\PBC$), uniform hopping $J = 1.0$, and $\hbar = 1$:
+\begin{equation}\label{eq:HM}
+H_M = J\sum_j \bigl(\sigma_j^+\sigma_{j+1}^- + \sigma_j^-\sigma_{j+1}^+\bigr) + \Delta_z J \sum_j \sigma_j^z\sigma_{j+1}^z + \Delta_2 J \sum_j \sigma_j^z\sigma_{j+2}^z + h_z \sum_j \sigma_j^z,
+\end{equation}
+where $\sigma^z|0\rangle = +|0\rangle$, $\sigma^z|1\rangle = -|1\rangle$, $\sigma^+ = |0\rangle\langle 1|$, and $\sigma^- = |1\rangle\langle 0|$. The total $U(1)$ charge $\hat{Q}_M = \sum_{j=0}^{L-1}\frac{\id + \sigma_j^z}{2}$ is strictly conserved: $[H_M, \hat{Q}_M] \equiv 0$. Because $\sigma_j^+\sigma_{j+1}^- + \sigma_j^-\sigma_{j+1}^+ = \frac{1}{2}(\sigma_j^x\sigma_{j+1}^x + \sigma_j^y\sigma_{j+1}^y)$, the standard XXZ anisotropy parameter in this convention is $\Delta_{\mathrm{XXZ}} = 2\Delta_z$, so the $SU(2)$-isotropic Heisenberg XXX chain lies at $\Delta_z = 0.5$. We compare three regimes of Eq.~\eqref{eq:HM}:
+\begin{itemize}
+\item \emph{Weakly frustrated chaotic benchmark}: $\Delta_z = 0.8$, $\Delta_2 = 0.4$, $h_z = 0$ ($\Delta_{\mathrm{XXZ}} = 1.6$). The next-nearest-neighbor coupling $\Delta_2$ breaks Bethe-ansatz integrability; although $\Delta_2/\Delta_z = 0.5$ coincides with the classical one-dimensional ANNNI multiphase point, the transverse hopping $J = 1$ avoids the strong period-4 geometric frustration encountered at $\Delta_z = \Delta_2 = 1.0$.
+\item \emph{Integrable control models}: The free-fermion XX chain ($\Delta_z = \Delta_2 = 0$) and the gapped integrable XXZ chain ($\Delta_z = 1.0$, $\Delta_2 = 0$, corresponding to $\Delta_{\mathrm{XXZ}} = 2.0$).
+\end{itemize}
+Before any observer acts, the medium starts in the canonical Gibbs state $\rho_M^{(\beta)} = e^{-\beta H_M}/\Tr(e^{-\beta H_M})$ at dimensionless inverse temperature $\beta J$ (with $\beta = \infty$ denoting the ground-state projector $|E_0\rangle\langle E_0|$).
+
+Two observers $O_1, O_2$ couple single-qubit probes $S_1, S_2$ instantaneously to $M$ at reflection-symmetric locations $x_1, x_2$ (separation $d = |x_2 - x_1|$) at times $t = 0$ and $t = \Delta t$, respectively. Between interventions, $M$ evolves unitarily under $V(\Delta t) = e^{-i H_M \Delta t}$ (replaced in Sec.~\ref{sec:zeno_firewall} by the continuously monitored CPTP channel $\mathcal{M}_{\Delta t}$). We contrast two $U(1)$-conserving local interaction gates:
+\begin{enumerate}
+\item \emph{Single-site spin-exchange coupling} (\texttt{spin}):
+\begin{equation}\label{eq:U_spin}
+U_a^{\mathrm{spin}}(\theta) = \exp\!\bigl[-i\theta\bigl(\sigma_{S_a}^+\sigma_{x_a}^- + \sigma_{S_a}^-\sigma_{x_a}^+\bigr)\bigr],
+\end{equation}
+which transfers $U(1)$ charge between $S_a$ and site $x_a$, with $\OBC$ reflection symmetry $x_2 = L - 1 - x_1$.
+\item \emph{Two-site charge-neutral logical-DFS bond coupling} (\texttt{bond}, primary coupling, $\theta = \pi/4$):
+\begin{equation}\label{eq:U_bond}
+U_a^{\mathrm{bond}}(\theta) = \exp\!\bigl(-i\theta\,\sigma_{S_a}^z \otimes \hat{B}_{x_a}\bigr),
+\qquad
+\hat{B}_x \equiv \sigma_x^+\sigma_{x+1}^- + \sigma_x^-\sigma_{x+1}^+,
+\end{equation}
+where $x_a$ labels the left site of bond $(x_a, x_a+1)$, so $\OBC$ reflection symmetry reads $x_2 = L - 2 - x_1$. The bond kinetic operator $\hat{B}_x$ preserves both local and global $U(1)$ charge ($[\hat{B}_x, \hat{Q}_M] \equiv 0$) and acts inside the two-spin charge-neutral decoherence-free subspace (DFS)~\cite{Zanardi1997,Lidar1998} spanned by $\{|01\rangle, |10\rangle\}$: its square $\hat{B}_x^2 = \frac{1}{2}(\id - \sigma_x^z\sigma_{x+1}^z) \equiv \hat{P}_{\odd}(x)$ projects onto the active odd-parity DFS sector, whereas $\hat{P}_{\even}(x) = \frac{1}{2}(\id + \sigma_x^z\sigma_{x+1}^z)$ projects onto the annihilated even-parity dead kernel $\{|00\rangle, |11\rangle\}$. At $\theta = \pi/4$, the single-qubit reduced coherence operator takes the exact closed form
+\begin{equation}\label{eq:U_eff}
+\hat{U}_{\eff}(x) \equiv e^{-2i\theta\hat{B}_x}\Big|_{\theta=\pi/4} = \hat{P}_{\even}(x) - i\hat{B}_x = \frac{1}{2}\bigl(\id + \sigma_x^z\sigma_{x+1}^z\bigr) - i\hat{B}_x.
+\end{equation}
+\end{enumerate}
+
+Every dynamical crossover and scaling law in this paper depends solely on dimensionless relative resource ratios: the causal light-cone ratio $\Xi = v_{\LR}\Delta t/d$ (with $v_{\LR} \sim 2J$, scanned via dimensionless delay $J\Delta t$ at fixed $d$), inverse temperature and coupling ratios $(\beta J, \Delta_z, \Delta_2, h_z/J)$, heat-capacity scale $L$, firewall measurement-rate ratio $\gamma_m/J$, spatial measurement coverage $N_m/L$, and classical communication entropy density $H(K)/L$. Table~\ref{tab:notation} summarizes the core notation.
+
+\begin{table}[t]
+\centering
+\caption{Core notation for the shared-medium model ($\hbar = 1$, $J = 1.0$) and operational order parameters across all three acts.}
+\label{tab:notation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.41\linewidth}p{0.35\linewidth}@{}}
+\toprule
+Symbol & Definition & Physical Role \\
+\midrule
+$H_M, \hat{Q}_M, \Delta_{\mathrm{XXZ}}$ & Eq.~\eqref{eq:HM}; $\hat{Q}_M = \sum_j \frac{\id+\sigma_j^z}{2}$; $\Delta_{\mathrm{XXZ}} = 2\Delta_z$ & Local $U(1)$-conserving shared spin chain ($L$ sites) \\
+$U_a^{\mathrm{spin}}, U_a^{\mathrm{bond}}$ & Eqs.~\eqref{eq:U_spin}--\eqref{eq:U_bond}; $\hat{B}_x = \sigma_x^+\sigma_{x+1}^- + \mathrm{H.c.}$ & Single-site exchange vs.\ charge-neutral DFS bond gate~\cite{Zanardi1997,Lidar1998} \\
+$\hat{U}_{\eff}(x)$ & $\frac{1}{2}(\id+\sigma_x^z\sigma_{x+1}^z) - i\hat{B}_x$ ($\theta=\pi/4$) & Single-probe reduced bond coherence operator \\
+$\mathcal{J}_{12}(\Delta t)$ & Normalized $16\times 16$ (or $4\times 4$ \texttt{bond}) Choi state & Two-observer joint dynamical channel state \\
+$D_{\nf}, A_{\caus}, \Sigma_{1\to 2}$ & $\frac{1}{2}\|\mathcal{J}_{12}-\mathcal{J}_1\otimes\mathcal{J}_2\|_1$, $\frac{1}{2}\|\mathcal{J}_2-\mathcal{J}_1\|_1$, $\frac{1}{2}\|\mathcal{J}_2^{(|0\rangle_1)}-\mathcal{J}_2^{(|1\rangle_1)}\|_1$ & Non-factorizability, marginal asymmetry, directed signaling \\
+$\mathcal{D}[L](\rho)$ & $L\rho L^\dagger - \frac{1}{2}\{L^\dagger L, \rho\}$ & GKSL Lindblad dissipator for midpoint Zeno firewall \\
+$A_{m\to 2}, A_{1\to 2}$ & $\frac{1}{2}\|\mathcal{J}_2^{(\text{no }O_1)}-\mathcal{J}_1(0)\|_1$, $\frac{1}{2}\|\mathcal{J}_2^{(\text{with }O_1)}-\mathcal{J}_2^{(\text{no }O_1)}\|_1$ & Firewall self-contamination vs.\ net transmitted $O_1$ wake \\
+$\bar{C}, \bar{S}_{\CHSH}, H(K)$ & $\sum_k p_k C(\rho_{S_1 S_2}^{(k)})$, $\sum_k p_k S_{\CHSH}^{(k)}$, $-\sum_k p_k \log_2 p_k$ & Translated concurrence, CHSH score, classical communication bill \\
+$\Xi, \beta J, \gamma_m/J, N_m/L$ & $v_{\LR}\Delta t/d$ ($v_{\LR}\sim 2J$), Gibbs $\beta$, firewall rate, coverage & Dimensionless relative observer--medium resource ratios \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Five Physical Consistency Requirements}
+
+Extending Paper~1~\cite{Bronstein2026a} and Paper~2~\cite{Bronstein2026b} to a shared local medium, every model and derivation in this work obeys five non-negotiable physical consistency requirements:
+\begin{enumerate}
+\item \emph{Zero absolute scale constants}: No fixed background length, mass, or spontaneous collapse rate enters the dynamics; all boundaries depend strictly on dimensionless ratios.
+\item \emph{Infinite-temperature fluctuation--dissipation boundary}: At $\beta = 0$, the retarded linear response vanishes identically ($\chi(t) = +i\theta(t)\langle[\hat{O}(t),\hat{O}(0)]\rangle_{\beta=0} \equiv 0$~\cite{Kubo1966}), enforcing zero unconditional marginal asymmetry ($A_{\caus}(\beta=0) \equiv 0$) and excluding gravity-induced collapse mechanisms so that every drift and backaction studied below arises purely from local many-body dynamics.
+\item \emph{Strict unidirectional causality}: Interventions by the later observer $O_2$ at $t = \Delta t$ never influence the reduced state or channel of the earlier observer $O_1$: $\Sigma_{2\to 1}(\Delta t) \equiv 0$ identically across all models.
+\item \emph{Linearity and zero ad hoc scale switches}: Closed dynamics evolve linearly and unitarily; monitored firewalls evolve under linear CPTP Lindblad master equations with no state-dependent nonlinearities or ad hoc scale-threshold switches.
+\item \emph{Exact no-signaling averaging without post-selection}: Every third-observer measurement in Sec.~\ref{sec:remainder_translation} retains all outcomes $k$ and obeys the trace-preserving no-signaling identity $\sum_k p_k \rho_{S_1 S_2}^{(k)} \equiv \rho_{S_1 S_2}^{\uncond}$.
+\end{enumerate}
+
+The remainder of the paper follows the three-act architecture: Sec.~\ref{sec:causal_asymmetry} establishes natural shared-medium light-cone leakage and FDT--ETH $1/L$ thermal drift (Lemma~\ref{lem:xx_vacuum} and Theorem~\ref{thm:fdt_eth}); Sec.~\ref{sec:zeno_firewall} analyzes the midpoint Zeno firewall, exact bond-severing bill, anti-Zeno self-contamination catastrophe, and pre-existing correlation rebound (Theorem~\ref{thm:zeno_firewall}); Sec.~\ref{sec:remainder_translation} derives measurement-induced remainder translation, the $U(1)$ coaxial equatorial disentanglement no-go lemma, the spacelike entanglement-harvesting floor, opposite $Z \leftrightarrow X$ basis inversions, and the extensive communication bill (Lemma~\ref{lem:u1_disentangle}, Corollary~\ref{cor:spacelike_harvest}, and Theorem~\ref{thm:remainder_translation}); and Sec.~\ref{sec:discussion} outlines 8--12 qubit experimental protocols and synthesizes the three-paper trilogy.
+
+% ============================================================================
+\section{Causal Asymmetry, Light-Cone Leakage, and FDT--ETH \texorpdfstring{$1/L$}{1/L} Thermal Drift}\label{sec:causal_asymmetry}
+
+To characterize the sequential two-observer process without assuming channel factorization~\cite{Chiribella2009,Pollock2018,Milz2021}, we prepare two maximally entangled Bell pairs $|\Phi^+\rangle_{R_1 S_1}\otimes|\Phi^+\rangle_{R_2 S_2}$ with reference qubits $R_1, R_2$, apply $U_1$ at $t=0$, evolve $M$ by $V(\Delta t)$, apply $U_2$ at $t=\Delta t$, and trace out $M$ to obtain the normalized $16\times 16$ joint Choi state $\mathcal{J}_{12}(\Delta t) = \Tr_M[U_2 V(\Delta t) U_1 (\Phi^+_{R_1 S_1}\otimes\Phi^+_{R_2 S_2}\otimes\rho_M^{(\beta)}) U_1^\dagger V^\dagger(\Delta t) U_2^\dagger]$ (for pure-dephasing \texttt{bond} coupling, $\mathcal{J}_{12}$ is supported on the four computational diagonals $\{|00\rangle, |11\rangle\}^{\otimes 2}$ and is isometrically equivalent to a $4\times 4$ matrix). Denoting the marginal Choi states by $\mathcal{J}_1 = \Tr_{R_2 S_2}\mathcal{J}_{12}$ and $\mathcal{J}_2 = \Tr_{R_1 S_1}\mathcal{J}_{12}$, and the conditional $O_2$ Choi state given computational input $|s\rangle_{S_1}$ ($s \in \{0,1\}$) by $\mathcal{J}_2^{(|s\rangle_1)}$, we define three exact operational order parameters:
+\begin{align}
+D_{\nf}(\Delta t) &\equiv \frac{1}{2}\bigl\|\mathcal{J}_{12}(\Delta t) - \mathcal{J}_1 \otimes \mathcal{J}_2(\Delta t)\bigr\|_1, \label{eq:Dnf_def}\\
+A_{\caus}(\Delta t) &\equiv \frac{1}{2}\bigl\|\mathcal{J}_2(\Delta t) - \mathcal{J}_1\bigr\|_1, \label{eq:Acaus_def}\\
+\Sigma_{1\to 2}(\Delta t) &\equiv \frac{1}{2}\bigl\|\mathcal{J}_2^{(|0\rangle_1)}(\Delta t) - \mathcal{J}_2^{(|1\rangle_1)}(\Delta t)\bigr\|_1, \label{eq:Sigma_def}
+\end{align}
+together with the reverse-causality diagnostic $\Sigma_{2\to 1}(\Delta t) \equiv \frac{1}{2}\|\mathcal{J}_1^{(|0\rangle_2)} - \mathcal{J}_1^{(|1\rangle_2)}\|_1$, which vanishes identically by trace preservation of $U_2$.
+
+\subsection{Exact Two-Stage Light-Cone Leakage on the Polarized XX Vacuum}
+
+Before turning to thermal interacting chains, a free-fermion single-excitation benchmark exposes a fundamental two-stage hierarchy across the Lieb--Robinson light cone~\cite{Lieb1972,Cheneau2012}.
+
+\begin{lemma}[Exact Two-Stage Light-Cone Leakage in the Polarized XX Vacuum]\label{lem:xx_vacuum}
+Consider the free-fermion XX chain ($\Delta_z = \Delta_2 = h_z = 0$) initialized in the polarized vacuum $|\vac\rangle = |1\rangle^{\otimes L}$ ($\hat{Q}_M|\vac\rangle = 0$), with single-excitation states $|x\rangle \equiv \sigma_x^+|\vac\rangle$ and Green's function $G_{x_2,x_1}(\Delta t) \equiv \langle x_2|e^{-i H_M^{\mathrm{XX}}\Delta t}|x_1\rangle$. Under reflection-symmetric single-site \texttt{spin} couplings $U_a^{\mathrm{spin}}(\theta)$ at $x_1, x_2$,
+\begin{equation}\label{eq:xx_exact_sigma}
+\Sigma_{1\to 2}(\Delta t) = \sin^4\theta\,\bigl|G_{x_2,x_1}(\Delta t)\bigr|^2,
+\qquad
+A_{\caus}(\Delta t) = \frac{1}{2}\sin^4\theta\,\bigl|G_{x_2,x_1}(\Delta t)\bigr|^2,
+\end{equation}
+for all $\theta$ and $\Delta t \ge 0$, while at full swap ($\theta = \pi/2$),
+\begin{equation}\label{eq:xx_exact_Dnf}
+D_{\nf}(\Delta t) = \frac{1}{2}\bigl|G_{x_2,x_1}(\Delta t)\bigr| + \frac{1}{4}\bigl|G_{x_2,x_1}(\Delta t)\bigr|^2.
+\end{equation}
+Thus first-order coherent channel leakage $|G_{x_2,x_1}|$ precedes second-order causal population contamination $|G_{x_2,x_1}|^2$ across the light-cone front $\Xi \sim 1$.
+\end{lemma}
+
+\begin{proof}
+Under $U_1^{\mathrm{spin}}(\theta)$ acting on $|\vac\rangle$, $|1\rangle_{S_1}|\vac\rangle$ is invariant while $|0\rangle_{S_1}|\vac\rangle \mapsto \cos\theta|0\rangle_{S_1}|\vac\rangle - i\sin\theta|1\rangle_{S_1}|x_1\rangle$. Free evolution maps $|x_1\rangle \mapsto G|x_2\rangle + r|r_\perp\rangle$ with $G \equiv G_{x_2,x_1}(\Delta t)$, $r = \sqrt{1-|G|^2}$, and $\langle x_2|r_\perp\rangle = 0$. For input $|1\rangle_{S_1}$, site $x_2$ always receives $|1\rangle_{x_2}$, yielding the vacuum amplitude-damping Choi state $\mathcal{J}_2^{(|1\rangle_1)} = \mathcal{J}_{\vac} = \mathcal{J}_1$ (with entries $\frac{1}{2}(\cos^2\theta, \sin^2\theta, 0, 1)$ on the computational diagonal and $\frac{1}{2}\cos\theta$ on the $|00\rangle\langle 11|$ coherence). For input $|0\rangle_{S_1}$, site $x_2$ is occupied with probability $q \equiv \sin^2\theta|G|^2$, yielding $\mathcal{J}_2^{(|0\rangle_1)} = (1-q)\mathcal{J}_{\vac} + q\mathcal{J}_{\occ}$, where $\mathcal{J}_{\occ}$ is the reverse-damping Choi state on $|0\rangle_{x_2}$. Subtracting gives the exact diagonal matrix $\mathcal{J}_{\occ} - \mathcal{J}_{\vac} = \frac{1}{2}\sin^2\theta\,\operatorname{diag}(+1,-1,+1,-1)$ of trace norm $2\sin^2\theta$, immediately establishing $\Sigma_{1\to 2} = \frac{1}{2}q\|\mathcal{J}_{\occ}-\mathcal{J}_{\vac}\|_1 = \sin^4\theta|G|^2$. Since $\mathcal{J}_2 = \frac{1}{2}(\mathcal{J}_2^{(|0\rangle_1)} + \mathcal{J}_2^{(|1\rangle_1)}) = \mathcal{J}_1 + \frac{1}{2}q(\mathcal{J}_{\occ}-\mathcal{J}_{\vac})$, we obtain $A_{\caus} = \frac{1}{2}\Sigma_{1\to 2}$, proving Eq.~\eqref{eq:xx_exact_sigma}. At $\theta = \pi/2$, tracking all four computational inputs across the four orthogonal chain states $\{|\vac\rangle, |x_2\rangle, |r_\perp\rangle, \sigma_{x_2}^+|r_\perp\rangle\}$ yields $\mathcal{J}_{12} - \mathcal{J}_1\otimes\mathcal{J}_2$ supported on two isospectral $2\times 2$ coherent blocks $\bigl(\begin{smallmatrix}\frac{1}{8}|G|^2 & \pm\frac{1}{4}G\\ \pm\frac{1}{4}G^* & \frac{1}{8}|G|^2\end{smallmatrix}\bigr)$ (with eigenvalues $\frac{1}{8}|G|^2 \pm \frac{1}{4}|G|$) plus four diagonal entries $-\frac{1}{8}|G|^2$. Because $|G| \le 1$, $\frac{1}{4}|G| \ge \frac{1}{8}|G|^2$, so summing half the moduli yields $D_{\nf} = \frac{1}{2}\bigl[4(\frac{1}{8}|G|^2) + 2(\frac{1}{4}|G|+\frac{1}{8}|G|^2) + 2(\frac{1}{4}|G|-\frac{1}{8}|G|^2)\bigr] = \frac{1}{2}|G| + \frac{1}{4}|G|^2$, proving Eq.~\eqref{eq:xx_exact_Dnf}.
+\end{proof}
+
+\subsection{Infinite-Temperature Boundary, Dual-Wake Splitting, and FDT--ETH \texorpdfstring{$1/L$}{1/L} Drift}
+
+We now move to finite-temperature interacting chains and prove how unitality, spin-flip symmetry, eigenstate thermalization~\cite{Deutsch1991,Srednicki1994,Rigol2008,DAlessio2016}, and linear fluctuation--dissipation response~\cite{Kubo1966} govern the shared-medium wake.
+
+\begin{theorem}[Infinite-Temperature Boundary, Dual-Wake Splitting, and FDT--ETH $\mathcal{O}(L^{-1})$ Thermal Drift]\label{thm:fdt_eth}
+Let two reflection-symmetric observers couple sequentially to the $U(1)$-conserving chain Eq.~\eqref{eq:HM} initialized in $\rho_M^{(\beta)}$.
+\begin{enumerate}
+\item \emph{Infinite-temperature boundary and dual-wake splitting}: At $\beta = 0$ ($\rho_M^{(0)} = 2^{-L}\id_M$), unitality enforces $A_{\caus}(\beta=0) \equiv 0$ for both \texttt{spin} and \texttt{bond} couplings, while controlled-unitary invariance further enforces $\Sigma_{1\to 2}^{\mathrm{bond}}(\beta=0) \equiv 0$ even though $D_{\nf}^{\mathrm{bond}}(\Delta t) > 0$ inside the light cone. At finite temperature ($\beta > 0$) and $h_z = 0$, global spin-flip symmetry $\hat{P}_X = \prod_{j=0}^{L-1}\sigma_j^x$ strictly shields single-site exchange from marginal drift ($A_{\caus}^{\mathrm{spin}} \equiv 0$), whereas turning on $h_z \neq 0$ opens a conserved-charge wake; by contrast, \texttt{bond} coupling probes the $\hat{P}_X$-even local bond energy operator and opens a pure thermal-energy wake ($A_{\caus}^{\mathrm{bond}} > 0$, $\Sigma_{1\to 2}^{\mathrm{bond}} > 0$) even at $h_z = 0$.
+\item \emph{FDT--ETH $\mathcal{O}(L^{-1})$ permanent thermal drift}: On a translationally invariant $\PBC$ chaotic chain with \texttt{bond} coupling ($\theta = \pi/4$), let $\rho_M^{\post} = \Tr_{S_1}[U_1(\frac{1}{2}\id_{S_1}\otimes\rho_M^{(\beta)})U_1^\dagger]$ denote the unconditional post-$O_1$ medium state with injected energy $\Delta E_{O_1} = \Tr[H_M(\rho_M^{\post} - \rho_M^{(\beta)})]$, and let $\bar{\rho}_M = \sum_E P_E \rho_M^{\post} P_E$ denote its degeneracy-preserving infinite-time diagonal ensemble (yielding permanent asymmetry $A_{\diag}$). Under ETH, $\bar{\rho}_M$ matches the thermal Gibbs state at $\beta_{\eff}$ satisfying $E_{\eq}(\beta_{\eff}) = E_{\eq}(\beta) + \Delta E_{O_1}$ (giving $A_{\ETH}$), whose leading linear-response expansion gives the parameter-free FDT scaling law
+\begin{equation}\label{eq:Alin_fdt}
+A_{\lin} = \frac{\Delta E_{O_1}}{2}\,\frac{\bigl|\Cov_\beta\bigl(\hat{U}_{\eff}, H_M\bigr)\bigr|}{\Var_\beta(H_M)} \;\simeq\; \frac{\mathcal{K}(\beta)}{L} \qquad \bigl(= \tfrac{\mathcal{K}(\beta)}{L} + \mathcal{O}(L^{-2})\bigr),
+\end{equation}
+where $\Cov_\beta(\hat{U}_{\eff}, H_M) \equiv \langle \hat{U}_{\eff} H_M\rangle_\beta - \langle \hat{U}_{\eff}\rangle_\beta \langle H_M\rangle_\beta$ is the non-Hermitian energy covariance and $\mathcal{K}(\beta) \equiv \frac{L\,\Delta E_{O_1}}{2}|\Cov_\beta(\hat{U}_{\eff}, H_M)|/\Var_\beta(H_M)$ approaches a finite $\mathcal{O}(1)$ thermodynamic constant.
+\item \emph{Chaotic thermalization versus integrable revivals}: In the long-time window $\Delta t \gg L/v_{\LR}$, chaotic non-integrable chains suppress temporal fluctuations $\sigma_t/\bar{A}_t$ around $A_{\diag}$, whereas integrable XX and gapped integrable XXZ ($\Delta_{\mathrm{XXZ}} = 2.0$) chains exhibit persistent non-thermal revivals~\cite{Vidmar2016}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~1, at $\beta = 0$ the unconditional medium evolution $\rho_M^{\post}(\Delta t) = V(\Delta t)\Tr_{S_1}[U_1(\frac{1}{2}\id_{S_1}\otimes 2^{-L}\id_M)U_1^\dagger]V^\dagger(\Delta t) = 2^{-L}\id_M$ is invariant by unitarity of $U_1$ and $V(\Delta t)$, so $\mathcal{J}_2(\Delta t) = \mathcal{J}_1$ and $A_{\caus}(\beta=0) \equiv 0$. For $U_1^{\mathrm{bond}}(\theta) = \sum_{s\in\{0,1\}}|s\rangle\langle s|_{S_1}\otimes e^{-i(-1)^s\theta\hat{B}_{x_1}}$, each branch acts unitarily on $\id_M$ and leaves $2^{-L}\id_M$ unchanged, forcing $\mathcal{J}_2^{(|0\rangle_1)} = \mathcal{J}_2^{(|1\rangle_1)}$ and $\Sigma_{1\to 2}^{\mathrm{bond}}(\beta=0) \equiv 0$; nevertheless, off-diagonal $S_1$ coherence injects the traceless bond operator $e^{-2i\theta\hat{B}_{x_1}} - \langle e^{-2i\theta\hat{B}_{x_1}}\rangle_0\id_M \neq 0$ (reducing to $\hat{U}_{\eff}(x_1) - \langle\hat{U}_{\eff}\rangle_0\id_M$ at $\theta = \pi/4$), which spreads into $x_2$ inside the light cone to produce $D_{\nf}^{\mathrm{bond}} > 0$. At $\beta > 0$ and $h_z = 0$, $[\hat{P}_X, H_M] = 0$ and $[\sigma_{S_1}^x\otimes\hat{P}_X, U_1^{\mathrm{spin}}] = 0$, so both $\rho_M^{(\beta)}$ and $\rho_M^{\post}(\Delta t)$ commute with both $\hat{Q}_M$ and $\hat{P}_X$. Every single-site reduced density matrix $\rho_{x_a}$ is therefore simultaneously $\sigma^z$-diagonal and $\sigma^x$-invariant, forcing $\rho_{x_2}(\Delta t) = \frac{1}{2}\id_{x_2} = \rho_{x_1}(0)$ and hence $A_{\caus}^{\mathrm{spin}} \equiv 0$ for all $\Delta t$. Turning on $h_z \neq 0$ breaks $\hat{P}_X$ symmetry ($\langle\sigma_x^z\rangle_\beta \neq 0$), opening a charge wake. Conversely, $\hat{U}_{\eff}(x)$ is $\hat{P}_X$-even and correlates with local bond energy, so $O_1$'s net energy injection $\Delta E_{O_1} > 0$ shifts $\langle\hat{U}_{\eff}(x_2)\rangle$ even at $h_z = 0$.
+
+For Part~2, the pure-dephasing \texttt{bond} single-observer Choi state $\mathcal{J}_a$ has diagonal $\frac{1}{2}(1,0,0,1)$ and off-diagonal entry $\frac{1}{2}\langle\hat{U}_{\eff}(x_a)\rangle_{\rho_M}$ on its two-dimensional support $\{|00\rangle, |11\rangle\}$, so $\mathcal{J}_2 - \mathcal{J}_1 = \frac{1}{2}\bigl(\begin{smallmatrix}0 & \delta u\\ \delta u^* & 0\end{smallmatrix}\bigr)$ has eigenvalues $\pm\frac{1}{2}|\delta u|$ and exact trace distance $A_{\caus} = \frac{1}{2}|\langle\hat{U}_{\eff}(x_2)\rangle_{\rho_M(\Delta t)} - \langle\hat{U}_{\eff}(x_1)\rangle_\beta|$. Under ETH on a $\PBC$ chaotic chain, $\langle\hat{U}_{\eff}(x_2)\rangle_{\bar{\rho}_M}$ matches $\langle\hat{U}_{\eff}\rangle_{\beta_{\eff}}$ with $\beta_{\eff} = \beta + \delta\beta$ fixed by $E_{\eq}(\beta + \delta\beta) = E_{\eq}(\beta) + \Delta E_{O_1}$. Using $\partial_\beta E_{\eq}(\beta) = -\Var_\beta(H_M)$ and $\partial_\beta\langle\hat{U}_{\eff}\rangle_\beta = -\Cov_\beta(\hat{U}_{\eff}, H_M)$ gives $\delta\beta = -\Delta E_{O_1}/\Var_\beta(H_M) + \mathcal{O}(L^{-2})$ and $\delta\langle\hat{U}_{\eff}\rangle = \Delta E_{O_1}\Cov_\beta(\hat{U}_{\eff}, H_M)/\Var_\beta(H_M) + \mathcal{O}(L^{-2})$. Because $\Delta E_{O_1} = \mathcal{O}(1)$ and short-range thermal clustering keeps $\Cov_\beta(\hat{U}_{\eff}, H_M) = \mathcal{O}(1)$ while $\Var_\beta(H_M) = \mathcal{O}(L)$ is extensive, taking half the modulus proves Eq.~\eqref{eq:Alin_fdt}. Part~3 follows because chaotic off-diagonal matrix elements in the energy eigenbasis are exponentially suppressed in $L$, whereas extensive conserved charges in integrable XX and XXZ chains prevent relaxation to the canonical Gibbs ensemble~\cite{DAlessio2016,Vidmar2016}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_stage22a.pdf}
+\caption{Shared-medium light-cone leakage and FDT--ETH $1/L$ permanent thermal drift (Lemma~\ref{lem:xx_vacuum} and Theorem~\ref{thm:fdt_eth}). (a) Exact two-stage light-cone leakage on the $L=8$ $\OBC$ polarized XX vacuum ($x_1=1, x_2=6, d=5, \theta=\pi/2$): first-order $D_{\nf}$ precedes second-order $\Sigma_{1\to 2}$ and $A_{\caus}$, matching Eqs.~\eqref{eq:xx_exact_sigma}--\eqref{eq:xx_exact_Dnf} to $9.47\times 10^{-16}$. (b) Infinite-temperature FDT boundary and dual-wake splitting on the $L=8$ $\OBC$ chaotic XXZ chain ($\Delta_z=0.8, \Delta_2=0.4$): plotted curves show \texttt{bond} ($\beta=1.2, h_z=0$ and $\beta=0$, where $\Sigma_{1\to 2}^{\mathrm{bond}} \equiv 0$ while $D_{\nf}$ peaks at $0.0565$) and \texttt{spin} conserved-charge wake $A_{\caus}$ at $h_z=0.8$ (the symmetry-shielded $h_z=0$ \texttt{spin} baseline $A_{\caus}\equiv 0$ is omitted as an identical zero line). (c) Finite-size scaling of $A_{\diag}$ across $L=6,8,10,12$ ($\PBC$ chaotic benchmark, $\beta=0.8, 1.2$) against the ETH prediction $A_{\ETH}$ and zero-parameter linear FDT law $A_{\lin} \simeq \mathcal{K}(\beta)/L$. (d) Long-time trajectories at $L=10, \beta=1.2$ ($\Delta t \in [30, 90]$) contrasting chaotic thermalization ($\sigma_t/\bar{A}_t = 0.308$) against gapped integrable XXZ ($\Delta_{\mathrm{XXZ}} = 2.0$, $0.496$) and free-fermion XX ($0.800$) revivals.}
+\label{fig:act1_causal}
+\end{figure}
+
+Exact numerical verification is shown in Fig.~\ref{fig:act1_causal}. Across the entire grid, reverse causality holds to $\max \Sigma_{2\to 1} = 1.02\times 10^{-15}$. On the $L=8$ $\OBC$ polarized XX vacuum ($x_1=1, x_2=6, d=5$, light-cone front $J\Delta t \sim d/2 = 2.5$), Eqs.~\eqref{eq:xx_exact_sigma}--\eqref{eq:xx_exact_Dnf} agree with exact evolution to $9.47\times 10^{-16}$. On the $L=8$ $\OBC$ weakly frustrated chaotic chain ($\Delta_z=0.8, \Delta_2=0.4$, with reflection-symmetric probe locations $(x_1, x_2) = (1, 5)$, $d=4$ for \texttt{bond} and $(1, 6)$, $d=5$ for \texttt{spin}), $\beta = 0, h_z = 0$ yields $A_{\caus} \le 2.31\times 10^{-16}$ for both couplings and $\Sigma_{1\to 2}^{\mathrm{bond}} \le 5.61\times 10^{-17}$ while $D_{\nf}^{\mathrm{bond}}$ reaches $0.0565$ inside the light cone; at $\beta = 1.2$, \texttt{spin} stays shielded at $h_z=0$ ($A_{\caus}=0$) and opens a charge wake ($A_{\caus}=0.0204$) at $h_z=0.8$, whereas \texttt{bond} at $h_z=0$ simultaneously opens a pure thermal-energy wake ($A_{\caus}$ peak $0.0301$, $\Sigma_{1\to 2}$ peak $0.1982$). On the $\PBC$ chaotic chain across $L=6,8,10,12$, $\mathcal{K}(\beta)$ stabilizes rapidly ($0.1581, 0.1582, 0.1583$ at $\beta=0.8$ and $0.2033, 0.2018, 0.2017$ at $\beta=1.2$ for $L=8,10,12$), while finite-size $\mathcal{O}(L^{-2})$ corrections yield effective $L=8,10,12$ power-law exponents $\alpha_{\diag} = -0.916$ ($\beta=0.8$) and $-0.921$ ($\beta=1.2$). At $L=12$, $A_{\diag}$ ($0.01326$ at $\beta=0.8$; $0.01656$ at $\beta=1.2$) agrees with $A_{\ETH}$ ($0.01305$; $0.01660$) within $1.60\%$ and $0.22\%$, and with the zero-parameter FDT formula $A_{\lin}$ ($0.01319$; $0.01680$) within $0.50\%$ and $1.45\%$. Finally, on $L=10, \beta=1.2$ over $\Delta t \in [30, 90]$, the chaotic chain achieves relative temporal fluctuation $\sigma_t/\bar{A}_t = 0.308$ (with real-time mean within $1.33\%$ of $A_{\diag}$), well below the gapped integrable XXZ chain ($\Delta_{\mathrm{XXZ}} = 2.0$, $0.496$) and the free-fermion XX chain ($0.800$).
+
+% ============================================================================
+\section{Zeno Firewalls, Irreducible Bond-Severing Bill, and Correlation Rebound}\label{sec:zeno_firewall}
+
+Since natural evolution on a shared chain carries $O_1$'s thermal and causal wake directly to $O_2$, a natural antithesis arises: can a third agent $O_m$ dynamically sever the chain between $O_1$ and $O_2$ by continuously measuring the midpoint region $C$, invoking the quantum Zeno effect~\cite{Misra1977,Facchi2008} to restore observer isolation?
+
+We place $O_1$ on bond $(1,2)$ and $O_2$ on bond $(5,6)$ ($d=4$, \texttt{bond} coupling $\theta = \pi/4$) of the $L=8$ $\OBC$ weakly frustrated chaotic chain ($\Delta_z = 0.8, \Delta_2 = 0.4, h_z = 0, \beta = 1.2$). Between $t = 0$ and $t = \Delta t$ (primary scan $\Delta t = 4.0$, with $\Delta t = 8.0$ control), $O_m$ applies continuous local dephasing on the two midpoint sites $C = \{3, 4\}$ governed by the GKSL Lindblad master equation~\cite{Lindblad1976,Gorini1976}
+\begin{equation}\label{eq:zeno_me}
+\dot{\rho}_M = -i\bigl[H_M, \rho_M\bigr] + \gamma_m\Bigl(\mathcal{D}[\sigma_3^z](\rho_M) + \mathcal{D}[\sigma_4^z](\rho_M)\Bigr),
+\qquad
+\mathcal{D}[L](\rho) \equiv L\rho L^\dagger - \frac{1}{2}\bigl\{L^\dagger L, \rho\bigr\}.
+\end{equation}
+For any pair of spin configurations differing on both sites $3$ and $4$, Eq.~\eqref{eq:zeno_me} damps off-diagonal coherences at rate $4\gamma_m$. To separate the wake transmitted from $O_1$ from the thermal disturbance created by the firewall itself, we decompose $O_2$'s marginal drift into firewall self-contamination $A_{m\to 2}$ and net transmitted $O_1$ wake $A_{1\to 2}$:
+\begin{equation}\label{eq:firewall_decomp}
+A_{m\to 2}(\Delta t) \equiv \frac{1}{2}\bigl\|\mathcal{J}_2^{(\text{no }O_1)}(\Delta t) - \mathcal{J}_1(0)\bigr\|_1,
+\qquad
+A_{1\to 2}(\Delta t) \equiv \frac{1}{2}\bigl\|\mathcal{J}_2^{(\text{with }O_1)}(\Delta t) - \mathcal{J}_2^{(\text{no }O_1)}(\Delta t)\bigr\|_1,
+\end{equation}
+and track the firewall's injected energy $\Delta E_m(\Delta t) = \Tr[H_M(\rho_M^{(\text{no }O_1)}(\Delta t) - \rho_M^{(\beta)})]$ and von Neumann entropy increase $\Delta S_m(\Delta t) = S_{\mathrm{nats}}(\rho_M^{(\text{no }O_1)}(\Delta t)) - S_{\mathrm{nats}}(\rho_M^{(\beta)})$.
+
+\begin{theorem}[Bond-Severing Identity, Anti-Zeno Catastrophe, and Pre-Existing Correlation Rebound]\label{thm:zeno_firewall}
+Under the midpoint Zeno firewall Eq.~\eqref{eq:zeno_me} acting on $C = \{3, 4\}$ of the local chain Eq.~\eqref{eq:HM}:
+\begin{enumerate}
+\item \emph{Exact bond-severing energy identity}: Let $\mathcal{P}_C(\rho) \equiv \sum_{z_3,z_4\in\{0,1\}} P_{z_3,z_4}\rho P_{z_3,z_4}$ denote instantaneous midpoint $Z$-basis dephasing ($P_{z_3,z_4} = |z_3,z_4\rangle\langle z_3,z_4|_{3,4}$), and let $H_{\hop,\cut} = J\sum_{j\in\{2,3,4\}}(\sigma_j^+\sigma_{j+1}^- + \sigma_j^-\sigma_{j+1}^+)$ collect the three hopping bonds touching $C$. Because all nearest-neighbor $\Delta_z$, next-nearest-neighbor $\Delta_2$, and longitudinal $h_z$ terms commute with $P_{z_3,z_4}$, the thermodynamic energy cost of instantaneously severing the chain satisfies the exact identity
+\begin{equation}\label{eq:bond_severing}
+\Delta E_{\cut}(\beta) \equiv \Tr\!\bigl[H_M\bigl(\mathcal{P}_C(\rho_M^{(\beta)}) - \rho_M^{(\beta)}\bigr)\bigr] \equiv -\bigl\langle H_{\hop,\cut}\bigr\rangle_\beta
+\end{equation}
+at every inverse temperature $\beta \ge 0$, establishing an irreducible thermodynamic bill~\cite{Landauer1961,Guryanova2020} that scales with the ground-state hopping correlations across the cut.
+\item \emph{Exact Zeno causal cutoff versus anti-Zeno self-contamination catastrophe}: In the strong-Zeno limit $\gamma_m/J \to \infty$, effective dynamics project onto the block-diagonal Zeno Hamiltonian
+\begin{equation}\label{eq:H_zeno}
+H_{\Zeno} = H_M - H_{\hop,\cut} = \sum_{z_3,z_4} P_{z_3,z_4}\bigl[H_L(z_3,z_4) + H_R(z_3,z_4)\bigr],
+\end{equation}
+strictly blocking all dynamical transmission across $C$: $\Sigma_{1\to 2}(\infty) = A_{1\to 2}(\infty) \equiv 0$. At intermediate measurement rates $\gamma_m \sim J$, however, transitions between Zeno blocks occur at a second-order effective rate peaking near $\gamma_m \sim J$ (the many-body anti-Zeno regime~\cite{Kofman2000}), pumping excess energy $\Delta E_m \gg \Delta E_{\cut}$ and entropy $\Delta S_m$ into the chain and radiating a self-contamination wave $A_{m\to 2}$ far larger than the original unshielded wake $A_{1\to 2}(0)$.
+\item \emph{Non-monotonic rebound of pre-existing correlations and severing shockwave}: Even at $\gamma_m = \infty$, $\mathcal{P}_C$ preserves classical and conditional left--right correlations already present in $\rho_M^{(\beta)}$ across $C$, enforcing a strictly positive non-factorizability floor $D_{\nf}(\infty) > 0$, while the instantaneous bond-severing quench launches a persistent self-contamination shockwave $A_{m\to 2}(\Delta t) > 0$ into $O_2$. As $\gamma_m$ sweeps from $0$ to $\infty$, $D_{\nf}(\gamma_m)$ is first washed down by anti-Zeno heating to a trough well below $D_{\nf}(\infty)$ before strong Zeno freezing protects the pre-existing thermal correlations and drives $D_{\nf}(\gamma_m)$ back up to $D_{\nf}(\infty)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~1, decompose $H_M = H_{\diag,C} + H_{\hop,\cut}$, where $H_{\diag,C}$ contains all hopping bonds disjoint from $C$ together with all $\Delta_z$, $\Delta_2$, and $h_z$ terms. Because $[P_{z_3,z_4}, H_{\diag,C}] = 0$ whereas every term in $H_{\hop,\cut}$ flips at least one spin in $C$ so that $P_{z_3,z_4} H_{\hop,\cut} P_{z_3,z_4} \equiv 0$, we have $\mathcal{P}_C(H_M) = H_{\diag,C} = H_M - H_{\hop,\cut}$. Cyclicity of the trace yields $\Tr[H_M\mathcal{P}_C(\rho_M^{(\beta)})] = \Tr[\mathcal{P}_C(H_M)\rho_M^{(\beta)}] = \Tr[(H_M - H_{\hop,\cut})\rho_M^{(\beta)}]$, proving Eq.~\eqref{eq:bond_severing}. For Part~2, in the limit $\gamma_m/J \to \infty$, adiabatic elimination of coherences between distinct $(z_3,z_4)$ sectors projects the unitary generator onto $H_{\Zeno} = \mathcal{P}_C(H_M) = H_M - H_{\hop,\cut}$~\cite{Facchi2008}. Since the cut width $|C| = 2$ equals the range of the next-nearest-neighbor $\Delta_2$ interaction (putting the left segment $\{0,1,2\}$ and right segment $\{5,6,7\}$ at site separation $3 > 2$), $H_{\Zeno}$ contains no cross-cut $\Delta_2$ coupling: $H_L(z_3,z_4)$ acts solely on $\{0,1,2\}$ and $H_R(z_3,z_4)$ acts solely on $\{5,6,7\}$ (with $z_3,z_4$ entering only as classical $c$-number boundary fields via $\Delta_z$ and $\Delta_2$, while the intra-cut constant energy $E_C(z_3,z_4)$ cancels under unitary conjugation within each $(z_3,z_4)$ block). Hence the propagator factorizes conditionally as $e^{-i H_{\Zeno}\Delta t} = \sum_{z_3,z_4} P_{z_3,z_4}\,e^{-i H_L(z_3,z_4)\Delta t}\otimes e^{-i H_R(z_3,z_4)\Delta t}$. Because $U_1$ acts only on $S_1\cup\{1,2\}$, tracing out $S_1\cup\{0,1,2\}$ eliminates $U_1$ identically from every $(z_3,z_4)$ block, proving $\Sigma_{1\to 2}(\infty) = A_{1\to 2}(\infty) \equiv 0$. At finite $\gamma_m$, second-order perturbation in $H_{\hop,\cut}$ yields an effective inter-block transition rate $\Gamma_{\eff} \sim J^2\gamma_m/(\gamma_m^2 + \Delta E_{\loc}^2)$, which vanishes at both $\gamma_m \to 0$ and $\gamma_m \to \infty$ while peaking at $\gamma_m \sim J$, driving maximum heating and self-contamination. For Part~3, because $\mathcal{P}_C(\rho_M^{(\beta)}) = \sum_{z_3,z_4} p_{z_3,z_4}\,P_{z_3,z_4}\otimes\rho_{LR}^{(z_3,z_4)}$ retains correlations across $C$ through both the mixture weights $p_{z_3,z_4}$ and conditional cross-cut correlations in $\rho_{LR}^{(z_3,z_4)}$ (including global $\hat{Q}_M$ constraints), $\mathcal{J}_{12}(\infty) \neq \mathcal{J}_1\otimes\mathcal{J}_2(\infty)$ and $D_{\nf}(\infty) > 0$. Moreover, $[\mathcal{P}_C(\rho_M^{(\beta)}), H_{\Zeno}] \neq 0$, so the quench at $t=0$ drives non-stationary energy transport along $\{5,6,7\}$, generating $A_{m\to 2}(\Delta t) > 0$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_stage22b.pdf}
+\caption{Midpoint Zeno firewall on the $L=8$ $\OBC$ chaotic XXZ chain ($\Delta_z=0.8, \Delta_2=0.4, \beta=1.2$, \texttt{bond} coupling $\theta=\pi/4$, primary scan $\Delta t = 4.0$; Theorem~\ref{thm:zeno_firewall}). (a) Exponential suppression of directed signaling $\Sigma_{1\to 2}$ and net wake $A_{1\to 2}$ versus the $18.18\times$ anti-Zeno self-contamination peak $A_{m\to 2}$ near $\gamma_m = 1.0$. (b) Thermodynamic heating bill $\Delta E_m/\Delta E_{O_1}$ (peaking at $5.01\times$) and entropy production $\Delta S_m$ (peaking at $1.768\text{ nat}$), converging smoothly at large $\gamma_m$ toward the exact bond-severing bill $\Delta E_{\cut} = 2.655\,\Delta E_{O_1}$ and $\Delta S_{\cut} = 0.7187\text{ nat}$. (c) Non-monotonic rebound of non-factorizability $D_{\nf}(\gamma_m)$ across both $\Delta t = 4.0$ and $\Delta t = 8.0$ scans, rebounding from the anti-Zeno trough ($0.00209$ at $\gamma_m=4$, $\Delta t=4.0$) back up to the pre-existing correlation floor $D_{\nf}(\infty) = 0.00619$ ($0.00608$ at $\Delta t=8.0$). (d) Time-resolved evolution of the $\gamma_m = \infty$ bond-severing quench self-contamination shockwave $A_{m\to 2}(\Delta t)$ and non-factorizability $D_{\nf}(\Delta t)$ over $\Delta t \in [0, 8]$.}
+\label{fig:act2_firewall}
+\end{figure}
+
+Direct numerical simulations of Eq.~\eqref{eq:zeno_me} in the $256\times 256$ density-matrix space employ a strictly trace- and positivity-preserving adaptive second-order Strang splitting~\cite{Strang1968} with step constraint $\gamma_m h \le 1/12$ (giving $n = 768$ steps at $\gamma_m = 16, \Delta t = 4.0$ and $n = 1536$ steps at $\gamma_m = 32, \Delta t = 4.0$). Halving the step size at $\gamma_m = 16, \Delta t = 4.0$ ($n = 768 \to 1536$) verifies exact $4.0\times$ second-order convergence with differences $\delta D_{\nf} = 4.33\times 10^{-6}$, $\delta A_{m\to 2} = 2.54\times 10^{-5}$, $\delta(\Delta S_m) = 7.03\times 10^{-4}$, and $\delta \Sigma_{1\to 2} = 5.21\times 10^{-7}$; at $\gamma_m = 32$, adaptive stepping yields $\Delta S_m = 0.8876\text{ nat}$ smoothly approaching $\Delta S_{\cut} = 0.7187\text{ nat}$, whereas a fixed coarse grid ($n = 80$, $\gamma_m h = 1.6$) suffers a severe stroboscopic artifact ($\Delta S_m = 1.0256\text{ nat}$, error $0.138\text{ nat}$).
+
+Figure~\ref{fig:act2_firewall} confirms all three parts of Theorem~\ref{thm:zeno_firewall}. Across $\beta \in \{0.0, 0.5, 1.2, 2.0\}$, Eq.~\eqref{eq:bond_severing} holds to $1.55\times 10^{-15}$, giving $\Delta E_{\cut} = 0.8374$ ($2.780\,\Delta E_{O_1}$, $\Delta S_{\cut} = 0.1988\text{ nat}$) at $\beta=0.5$, $\Delta E_{\cut} = 1.5430$ ($2.655\,\Delta E_{O_1}$, $\Delta S_{\cut} = 0.7187\text{ nat}$) at $\beta=1.2$, and $\Delta E_{\cut} = 1.8593$ ($2.554\,\Delta E_{O_1}$, $\Delta S_{\cut} = 1.0793\text{ nat}$) at $\beta=2.0$. At $\Delta t = 4.0, \beta = 1.2$, strong monitoring cuts directed signaling by $\Sigma_{1\to 2}(32)/\Sigma_{1\to 2}(0) = 5.18\times 10^{-4}$ and reaches exact Zeno isolation at $\gamma_m = \infty$ ($\Sigma_{1\to 2} = 3.55\times 10^{-16}$, $A_{1\to 2} = 1.11\times 10^{-16}$, $\Sigma_{2\to 1} = 0.0$). Yet at $\gamma_m = 1.0$, anti-Zeno heating produces a self-contamination peak $A_{m\to 2} = 0.07097$---$18.18\times$ larger than the original unshielded wake $A_{1\to 2}(0) = 0.00390$---accompanied by $\Delta E_m = 2.9116 = 5.01\,\Delta E_{O_1}$ and $\Delta S_m = 1.768\text{ nat}$. Simultaneously, $D_{\nf}(\gamma_m)$ drops from $0.1135$ ($\gamma_m=0$) to the anti-Zeno trough $0.00209$ ($\gamma_m = 4.0$) before rebounding to $D_{\nf}(\infty) = 0.00619$ (trough-to-floor ratio $0.338$; an identical rebound from $0.00144$ to $0.00608$ persists in the $\Delta t = 8.0$ control), while the $\gamma_m = \infty$ quench itself generates $A_{m\to 2} = 0.00649$ at $\Delta t = 4.0$ and $0.00849$ at $\Delta t = 8.0$. Attempting to isolate observers by cutting a shared medium therefore replaces $O_1$'s wake with a far larger local thermodynamic shockwave while leaving pre-existing cross-cut correlations intact.
+
+% ============================================================================
+\section{Measurement-Induced Remainder Translation, \texorpdfstring{$U(1)$}{U(1)} Disentanglement No-Go, and Communication Cost}\label{sec:remainder_translation}
+
+The failure of a Zeno firewall to cheaply erase the shared-medium remainder motivates the third act (synthesis): instead of fighting the wake between $O_1$ and $O_2$, we allow $U_1 \to V(\Delta t) \to U_2$ to proceed unitarily and ask whether a third observer $O_m$ measuring a subset $A_m \subseteq M$ (of size $N_m$) at $t = \Delta t$ and broadcasting the classical outcome $k$ can translate the medium remainder into conditional entanglement between $S_1$ and $S_2$~\cite{Verstraete2004,Popp2005,Li2018,Skinner2019,Fisher2023}.
+
+We initialize the probes in the strictly separable product state $|+_x, +_x\rangle_{S_1 S_2}$ ($|+_x\rangle = (|0\rangle + |1\rangle)/\sqrt{2}$, $C = 0$) and apply $U_2 V(\Delta t) U_1$ to $|+_x, +_x\rangle\langle +_x, +_x|_{S_1 S_2} \otimes \rho_M^{(\beta)}$. Immediately after $O_2$ decouples at $t = \Delta t$, $O_m$ performs a local projective measurement $\{\Pi_k\}$ on $A_m$, obtaining outcome $k$ with probability $p_k$ and conditional two-qubit state $\rho_{S_1 S_2}^{(k)}$, and broadcasts $k$ at classical communication cost equal to the Shannon entropy $H(K) = -\sum_k p_k \log_2 p_k$ (in bits). We quantify translated entanglement by the outcome-averaged Wootters concurrence~\cite{Wootters1998} $\bar{C} \equiv \sum_k p_k C(\rho_{S_1 S_2}^{(k)})$ and the average optimal Horodecki CHSH score~\cite{CHSH1969,Horodecki1995} $\bar{S}_{\CHSH} \equiv \sum_k p_k S_{\CHSH}(\rho_{S_1 S_2}^{(k)})$. Because standard two-qubit concurrence involves nested matrix square roots that amplify $\mathcal{O}(10^{-16})$ floating-point roundoff on strictly separable states to $\sqrt{\epsilon_{\mathrm{mach}}} \sim 10^{-8}$, we apply an exact linear Hermitian Peres--Horodecki partial-transpose (PPT) gate~\cite{Peres1996,Horodecki1996} ($\lambda_{\min}(\rho^{T_2}) < -10^{-13}$) before evaluating $C(\rho_{S_1 S_2}^{(k)})$, guaranteeing exact zero concurrence on all separable branches.
+
+\subsection{\texorpdfstring{$U(1)$}{U(1)} Coaxial Equatorial Disentanglement No-Go Lemma}
+
+A sharp symmetry constraint governs which local measurement bases on the $O_2$ bond $(5,6)$ can translate the charge-neutral \texttt{bond} remainder.
+
+\begin{lemma}[$U(1)$ Coaxial Equatorial Disentanglement No-Go]\label{lem:u1_disentangle}
+Consider two probes coupled via charge-neutral \texttt{bond} gates Eq.~\eqref{eq:U_bond} on bonds $(1,2)$ and $(5,6)$ of the $U(1)$-conserving chain Eq.~\eqref{eq:HM} initialized in any thermal state $\rho_M^{(\beta)}$. Suppose $O_m$ measures $M \setminus \{5,6\}$ in the computational $Z$ basis (yielding $z_{\rest}$ with charge $q_{\rest}$), and define the logical Pauli operators $\hat{X}_{56}^L \equiv \hat{B}_{56} = |01\rangle\langle 10| + |10\rangle\langle 01|$ and $\hat{Y}_{56}^L \equiv i(|10\rangle\langle 01| - |01\rangle\langle 10|)$ on the active odd-parity DFS sector $n_{56} = 1$ ($\mathrm{span}\{|01\rangle, |10\rangle\}$):
+\begin{enumerate}
+\item Measuring $z_{\rest}$ projects the conditional bond state into a block-diagonal mixture of fixed local charge $n_{56} \in \{0,1,2\}$, eliminating cross-charge coherence. On the even-parity dead kernel ($n_{56} \in \{0,2\}$, $z_5 = z_6$), $U_2^{\mathrm{bond}}$ acts trivially and $C_{\dead} \equiv 0$.
+\item Any coaxial equatorial product measurement on $(5,6)$---specifically $|\phi,\phi\rangle$ or $|\phi,\phi+\pi\rangle$ with $\phi \in [0, 2\pi)$ (including $Z_{\rest}+X_5 X_6$ and $Z_{\rest}+Y_5 Y_6$)---projects the active sector $n_{56} = 1$ onto exact eigenstates $\frac{1}{\sqrt{2}}(|01\rangle \pm |10\rangle)$ of $\hat{X}_{56}^L = \hat{B}_{56}$, reducing $U_2^{\mathrm{bond}}$ to a local $Z$ phase gate on $S_2$ and enforcing identically zero translated entanglement: $\bar{C} \equiv 0$ for all $\beta$ and all $\Delta t$.
+\item By contrast, the orthogonal equatorial basis $Z_{\rest}+X_5 Y_6$ projects $n_{56} = 1$ onto eigenstates of $\hat{Y}_{56}^L$ that are mutually unbiased with respect to $\hat{B}_{56}$, restoring entanglement translation and exactly matching full-chain $Z$-basis translation for any pure state in a single total-charge sector $Q$ (in particular, at $\beta = \infty$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $[H_M, \hat{Q}_M] = [U_1^{\mathrm{bond}}, \hat{Q}_M] = [U_2^{\mathrm{bond}}, \hat{Q}_M] = 0$, the initial Gibbs state $\rho_M^{(\beta)} = \sum_Q w_Q \rho_M^{(Q)}$ evolves without mixing distinct total-charge sectors $Q$. Projecting $M \setminus \{5,6\}$ onto $|z_{\rest}\rangle$ with charge $q_{\rest}$ fixes $n_{56} = Q - q_{\rest} \in \{0,1,2\}$ within each $Q$ block, eliminating all off-diagonal coherence between distinct $n_{56}$ subspaces. On $n_{56} \in \{0,2\}$, $\hat{B}_{56}|00\rangle = \hat{B}_{56}|11\rangle = 0$, so $U_2^{\mathrm{bond}} = \id$ leaves $S_2$ decoupled from $S_1$ ($C_{\dead} \equiv 0$). On the active subspace $n_{56} = 1$, applying $\hat{P}_{\odd}(5,6)$ to any coaxial equatorial product state $|\phi, \phi\rangle = \frac{1}{2}(|0\rangle+e^{i\phi}|1\rangle)^{\otimes 2}$ yields $\frac{1}{2}e^{i\phi}(|01\rangle + |10\rangle) = \frac{1}{\sqrt{2}}e^{i\phi}|+_{X,L}\rangle_{56}$, while $|\phi, \phi+\pi\rangle$ projects onto $|-_{X,L}\rangle_{56}$. Since $\hat{B}_{56}|\pm_{X,L}\rangle_{56} = \pm|\pm_{X,L}\rangle_{56}$, the measurement bra satisfies $\langle\pm_{X,L}|_{56}\,U_2^{\mathrm{bond}}(\theta) = e^{\mp i\theta\sigma_{S_2}^z}\otimes\langle\pm_{X,L}|_{56}$: $U_2^{\mathrm{bond}}$ collapses into a strictly local unitary on $S_2$, leaving $S_1$ and $S_2$ separable on every branch ($\bar{C} \equiv 0$).
+
+For Part~3, consider any pure initial state in a single total-charge sector $Q$ (such as the $\beta = \infty$ ground state). Fixing $z_{\rest}$ uniquely fixes $n_{56} = Q - q_{\rest}$ with no mixing between the active sector and the dead kernel. On any $n_{56} = 1$ branch, expand the normalized pre-$U_2$ pure state on $S_1 \cup \{5,6\}$ in the $\hat{X}_{56}^L$ eigenbasis as $\sum_{s_1\in\{0,1\}} |s_1\rangle_{S_1}(u_{s_1}|+_{X,L}\rangle + v_{s_1}|-_{X,L}\rangle)$, whose pre-$U_2$ concurrence is $C_{S_1,56}^{(\mathrm{pre})} = 2|u_0 v_1 - u_1 v_0|$. Applying $U_2^{\mathrm{bond}}(\theta)$ with $|+_x\rangle_{S_2}$ and projecting $(5,6)$ onto any normalized logical state $|b\rangle = \alpha|+_{X,L}\rangle + \beta|-_{X,L}\rangle$ yields the unnormalized $2\times 2$ amplitude matrix
+\begin{equation}\notag
+C^{(b)} = \frac{1}{\sqrt{2}}\begin{pmatrix} u_0 & v_0 \\ u_1 & v_1 \end{pmatrix} \begin{pmatrix} \alpha^* & 0 \\ 0 & \beta^* \end{pmatrix} \begin{pmatrix} e^{-i\theta} & e^{i\theta} \\ e^{i\theta} & e^{-i\theta} \end{pmatrix},
+\end{equation}
+whose determinant satisfies $\det C^{(b)} = -i\sin(2\theta)\,\alpha^*\beta^*(u_0 v_1 - u_1 v_0)$. Thus $p_b\, C(|\psi_{S_1 S_2}^{(b)}\rangle) = 2|\det C^{(b)}| = |\sin(2\theta)|\,|\alpha||\beta|\,C_{S_1,56}^{(\mathrm{pre})}$, and summing over an orthonormal pair $\{|b_+\rangle, |b_-\rangle\}$ on $n_{56} = 1$ gives
+\begin{equation}\label{eq:det_concurrence}
+\sum_{b\in\{b_+,b_-\}} p_b\, C(|\psi_{S_1 S_2}^{(b)}\rangle) = |\sin(2\theta)|\bigl(2|\alpha||\beta|\bigr) C_{S_1,56}^{(\mathrm{pre})}.
+\end{equation}
+Coaxial bases ($|\alpha||\beta|=0$) vanish identically, whereas any basis on the $\hat{Z}_{56}^L$--$\hat{Y}_{56}^L$ great circle mutually unbiased with respect to $\hat{X}_{56}^L$ ($|\alpha| = |\beta| = 1/\sqrt{2}$, including both full-chain $Z$ and $Z_{\rest}+X_5 Y_6$, whose product states $|+_x,\pm_y\rangle$ project onto $|\mp_{Y,L}\rangle_{56}$) achieves exact equality $|\sin(2\theta)|\,C_{S_1,56}^{(\mathrm{pre})}$ for every $\theta$ (saturating at $\theta = \pi/4$). At finite temperature $\beta < \infty$, thermal mixing across multiple $Q$ sectors leaves fixed $z_{\rest}$ as a mixture of $n_{56}=1$ and $n_{56}\in\{0,2\}$; whereas $Z$ readout on $(5,6)$ segregates dead-kernel weight into separate zero-concurrence branches, $X_5 Y_6$ eigenstates overlap both sectors and admix separable dead-kernel noise into every branch, yielding $\bar{C}_{XY} < \bar{C}_Z$.
+\end{proof}
+
+\subsection{Spacelike Pre-Existing Entanglement Harvesting and Three-Act Unification}
+
+Exact PPT-gated evaluation at $\Delta t = 0$ ($\Xi = 0$) uncovers a structural physical effect linking all three acts of this paper.
+
+\begin{corollary}[Spacelike Pre-Existing Entanglement-Harvesting Floor and Three-Act Unification]\label{cor:spacelike_harvest}
+On a finite interacting $U(1)$-conserving chain in a low-temperature equilibrium state $\rho_M^{(\beta)}$ with \texttt{bond} coupling at strictly spacelike separation ($\Delta t = 0$, $\Xi = 0$), global projective measurement ($N_m = L$) can harvest pre-existing spatial entanglement embedded across the chain~\cite{Reznik2003,PozasKerstjens2015} into a strictly nonzero spacelike floor $\bar{C}(0, L) > 0$, even when partial-chain measurements ($N_m < L$) or high-temperature and non-interacting controls yield zero entanglement. Once $O_1$'s dynamical remainder crosses the light cone ($\Xi > 1$), causal transport amplifies this spacelike floor by orders of magnitude.
+\end{corollary}
+
+\begin{proof}
+At $\Delta t = 0$, $U_1^{\mathrm{bond}}$ and $U_2^{\mathrm{bond}}$ act on disjoint bonds and commute, so no causal signal passes between $O_1$ and $O_2$. Because a low-temperature interacting Gibbs state $\rho_M^{(\beta)}$ carries pre-existing multi-site quantum entanglement across the chain, localizing the full complement via $N_m = L$ projective readout~\cite{Verstraete2004,Popp2005} converts that equilibrium entanglement into conditional non-positive partial transpose (NPT) branches on $S_1 S_2$ whenever the thermal correlation length is sufficient to bridge $d$. Tracing out unmeasured spins ($N_m < L$) or raising temperature washes the weak pre-existing entanglement inside the separable ball, whereas waiting until $\Xi > 1$ lets $O_1$'s coherent dynamical wake reach $(x_2, x_2+1)$ and dominate the harvested floor.
+\end{proof}
+
+On the $L=8$ $\OBC$ weakly frustrated chaotic chain (\texttt{bond}, $d=4$) at $\Delta t = 0$, every partial-chain measurement ($N_m \le 6$) yields $\bar{C} = 0$, and full-chain $Z$-basis measurement yields $\bar{C} = 0$ on the integrable XX chain ($\beta = 2.0$) as well as on the chaotic chain for $\beta \le 1.2$. At $\beta = 2.0$ on the chaotic chain, however, full-chain $Z$-basis readout ($N_m = 8$) reveals $\bar{C}(0, 8) = 4.760\times 10^{-4}$ ($24/256$ branches NPT with maximum negativity $1.63\times 10^{-3}$), rising to $4.711\times 10^{-3}$ at $\beta = \infty$ (maximum negativity $8.24\times 10^{-3}$); once the wake crosses the light cone ($\Delta t = 6.0$), translated entanglement is amplified by $562.7\times$ to $\bar{C}(6, 8) = 0.2678$. This spacelike floor shares a common physical origin with the initial non-factorizability $D_{\nf}(0) > 0$ of Sec.~\ref{sec:causal_asymmetry} and the Zeno-protected correlation rebound floor $D_{\nf}(\infty) = 0.00619$ of Sec.~\ref{sec:zeno_firewall}: pre-existing equilibrium correlations embedded across the finite chain cannot be ignored at zero delay, cannot be erased by a local midpoint Zeno firewall, and can be harvested by global measurement even before the causal wake arrives, after which light-cone transport amplifies them by more than two orders of magnitude.
+
+\subsection{Spatial Coverage Threshold, Opposite \texorpdfstring{$Z\leftrightarrow X$}{Z<->X} Basis Inversion, and Extensive Communication Bill}
+
+\begin{theorem}[No-Signaling Translation, Spatial Threshold, Opposite $Z\leftrightarrow X$ Basis Inversion, and Extensive Communication Bill]\label{thm:remainder_translation}
+Under the remainder-translation protocol on the $U(1)$-conserving chain Eq.~\eqref{eq:HM}:
+\begin{enumerate}
+\item \emph{Exact no-signaling averaging and spatial coverage threshold}: For every measurement subset $A_m$ and basis $\{\Pi_k\}$, $\sum_k p_k \rho_{S_1 S_2}^{(k)} \equiv \rho_{S_1 S_2}^{\uncond}$ holds identically while the unconditional state remains separable ($C_{\uncond} = 0$). Inside the light cone ($\beta = 2.0, \Delta t = 4.0$, $L=8$ chaotic chain), local midpoint measurement ($N_m = 2$, $A_m = \{3,4\}$) translates zero entanglement ($\bar{C} = 0$), whereas expanding coverage to $N_m \ge 4$ ($L/2$) opens finite translation ($\bar{C} > 0$), and chaotic scrambling preserves substantially more late-time translatable remainder than free-fermion ballistic dispersion.
+\item \emph{Opposite finite-temperature $Z \leftrightarrow X$ basis inversion and coupling-dependent ESD}: At $\beta = \infty$, both \texttt{spin} and \texttt{bond} couplings violate the CHSH Bell bound ($\bar{S}_{\CHSH} > 2$). As temperature increases, the two couplings undergo opposite optimal-basis inversions:
+\begin{itemize}
+\item Single-site \texttt{spin} exchange flips from $\bar{C}_X > \bar{C}_Z$ at $\beta = \infty$ to $\bar{C}_Z > \bar{C}_X$ at finite temperature ($\beta = 1.2$), because global $X$-basis parity decoding is fragile to thermal odd-charge excitations whereas $Z$-basis measurement tracks local conserved charge.
+\item Charge-neutral \texttt{bond} coupling flips in the opposite direction, from $\bar{C}_Z > \bar{C}_X$ at $\beta = \infty$ to $\bar{C}_X > \bar{C}_Z$ at intermediate temperature ($\beta = 0.7$), because $Z$-basis measurement projects onto the dead kernel $n_{56} \in \{0,2\}$ (Lemma~\ref{lem:u1_disentangle}), whereas full-chain $X$-basis measurement avoids local charge pinning and preserves cross-charge coherence.
+\end{itemize}
+Both couplings undergo thermal entanglement sudden death (ESD)~\cite{Yu2009} at distinct inverse-temperature thresholds ($\beta \le 0.5$ for \texttt{spin}, $\beta \le 0.3$ for \texttt{bond}), while coarse-grained 1-bit parity or total-charge $\hat{Q}_M$ measurements on \texttt{bond} yield strictly zero entanglement at all temperatures.
+\item \emph{Extensive classical communication bill}: At fixed probe separation $d = 4$, delay $\Delta t = 4.0$, and finite temperature $\beta = 0.7$, translating the chaotic \texttt{bond} remainder via full-chain $Z$-basis measurement requires an extensive classical broadcast entropy $H_Z(K) = \Theta(L)$, whose per-site density $H_Z(K)/L$ collapses onto an $L$-independent thermal constant.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~1, completeness $\sum_k \Pi_k = \id_{A_m}$ gives $\sum_k p_k \rho_{S_1 S_2}^{(k)} = \sum_k \Tr_M[(\id_{S_1 S_2}\otimes\Pi_k\otimes\id_{M\setminus A_m})\rho_{S_1 S_2 M}] = \Tr_M[\rho_{S_1 S_2 M}] = \rho_{S_1 S_2}^{\uncond}$. Physically, because $O_1$'s wake spreads across the chain over $\Delta t$, tracing out a large unmeasured complement dumps excess entanglement into the ignored environment; in the $L=8, d=4$ geometry, $N_m = 4$ ($A_m = \{2,3,4,5\}$) represents both half the chain ($L/2$) and the minimal contiguous central subset touching both probe bonds $(1,2)$ and $(5,6)$, where conditional branches first exit the separable set. For Part~2, under \texttt{spin} coupling at $\beta = \infty$, the ground state lies in a single $Q = L/2$ sector with exact global spin-flip symmetry, maximizing $X$-basis coherence; at finite $\beta$, thermal mixing across both even and odd $Q$ sectors randomizes global $X$ parity while leaving local $Z$ occupation correlations intact, inverting $\bar{C}_X > \bar{C}_Z$ to $\bar{C}_Z > \bar{C}_X$. Conversely, under \texttt{bond} coupling, thermal excitation at $\beta \approx 0.7$ populates the $n_{56} \in \{0,2\}$ dead kernel, which Lemma~\ref{lem:u1_disentangle}(1) forces to zero under $Z$-basis projection; full-chain $X$-basis measurement does not commute with $\hat{Q}_M$, superposes $n_{56} = 1$ with $n_{56} \in \{0,2\}$, and rescues residual entanglement until thermal mixing drives all conditional branches into the separable ball (ESD)~\cite{Yu2009}. Coarse-graining to 1-bit parity or total $\hat{Q}_M$ leaves at least $L - \mathcal{O}(\log L)$ degrees of freedom traced out, collapsing every conditional branch inside the separable set for \texttt{bond}. For Part~3, tracing out $S_1$ and $S_2$ after $U_1^{\mathrm{bond}}(\theta)$ and $U_2^{\mathrm{bond}}(\theta)$ acting on $|+_x,+_x\rangle_{S_1 S_2}$ applies random-unitary (unital) channels to $M$, while $V(\Delta t)$ is unitary; because every unital CPTP channel is non-decreasing in von Neumann entropy, $S_{\mathrm{bits}}(\rho_M^{\post,12}) \ge S_{\mathrm{bits}}(\rho_M^{(\beta)}) = S_{\mathrm{th}}(\beta)/\ln 2$. Projective $Z$-basis measurement is itself a unital dephasing channel, establishing the exact inequality chain $H_Z(K) \ge S_{\mathrm{bits}}(\rho_M^{\post,12}) \ge S_{\mathrm{th}}(\beta)/\ln 2$, which combined with $H_Z(K) \le L$ forces $H_Z(K)/L$ to converge to a strictly positive $\mathcal{O}(1)$ bit/site constant.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig_stage22c.pdf}
+\caption{Measurement-induced remainder translation on the $U(1)$-conserving shared chain (Lemma~\ref{lem:u1_disentangle}, Corollary~\ref{cor:spacelike_harvest}, and Theorem~\ref{thm:remainder_translation}). (a) Light-cone and spatial coverage map at $\beta = 2.0$ ($L=8, d=4$, \texttt{bond}): partial coverage $N_m \le 2$ stays identically zero, $N_m = 4$ opens translation ($\bar{C}=0.0777$ at $\Delta t=4$), full-chain $N_m=8$ reveals the spacelike harvesting floor $4.760\times 10^{-4}$ at $\Delta t=0$ amplified $562.7\times$ to $0.2678$ at $\Delta t=6$, and late-time $\Delta t=10$ chaotic retention beats integrable XX by $2.61\times$. (b) Verification of Lemma~\ref{lem:u1_disentangle}: $Z_{\rest}+X_5 X_6$, $Z_{\rest}+Y_5 Y_6$, and the $Z$ dead kernel vanish identically ($\bar{C}=0.0$), whereas $Z_{\rest}+X_5 Y_6$ restores full $Z$-basis entanglement at $\beta=\infty$ ($0.30259$, diff $2.41\times 10^{-10}$). (c) Opposite finite-temperature $Z\leftrightarrow X$ basis inversions (\texttt{spin} at $(1,6), d=5$: $Z/X = 3.63\times$ at $\beta=1.2$; \texttt{bond} at $(1,5), d=4$: $X/Z = 3.09\times$ at $\beta=0.7$); gray shading marks the complete two-coupling ESD region $\beta \le 0.3$ (with \texttt{spin} already vanishing for $\beta \le 0.5$). (d) Extensive classical communication bill $H_Z(K)/L = [0.8960, 0.9028, 0.8965]\text{ bit/site}$ across $L=6,8,10$ ($d=4, \Delta t=4.0, \beta=0.7$), alongside the $10.50\times$ $X/Z$ inversion at $L=10, d=4$.}
+\label{fig:act3_translation}
+\end{figure}
+
+Exact numerical verification is presented in Fig.~\ref{fig:act3_translation}. Across all configurations, the no-signaling averaging error obeys $\le 1.78\times 10^{-15}$ and unconditional probe concurrence is strictly $C_{\uncond} = 0.0$. For Lemma~\ref{lem:u1_disentangle}, $Z_{\rest}+X_5 X_6$, $Z_{\rest}+Y_5 Y_6$, and the full-$Z$ dead kernel all give exact $0.0$ across $\beta \in \{\infty, 2.0, 1.2, 0.7, 0.5\}$, while $Z_{\rest}+X_5 Y_6$ recovers $\bar{C} = 0.30259$ at $\beta = \infty$ (matching full-chain $Z$ to $2.41\times 10^{-10}$). On the light-cone map ($L=8, d=4, \beta=2.0$), $N_m = 2$ yields $0.0$ at $\Delta t = 4.0$, $N_m = 4$ opens $\bar{C} = 0.0777$, $N_m = 8$ climbs $562.7\times$ from the spacelike floor $4.760\times 10^{-4}$ ($\Delta t=0$) to $0.2678$ ($\Delta t=6.0$), and at late time $\Delta t = 10.0, N_m = 8$ the chaotic chain retains $2.61\times$ more entanglement than the integrable XX chain ($0.1823$ vs.\ $0.0699$). Across temperature on the $L=8$ $\OBC$ chain at $\Delta t = 4.0$ (with \texttt{bond} at $(1,5), d=4$ and \texttt{spin} at $(1,6), d=5$), $\beta = \infty$ violates CHSH for both couplings (\texttt{spin} $\bar{S}_{\CHSH} = 2.359$, \texttt{bond} $2.172$); \texttt{spin} inverts from $\bar{C}_X = 0.5784 > \bar{C}_Z = 0.4126$ ($\beta=\infty$) to $\bar{C}_Z/\bar{C}_X = 3.63$ ($\beta = 1.2$: $0.1014$ vs.\ $0.0279$), whereas \texttt{bond} inverts oppositely from $\bar{C}_Z = 0.3026 > \bar{C}_X = 0.2878$ ($\beta=\infty$) to $\bar{C}_X/\bar{C}_Z = 3.09$ ($\beta = 0.7$: $0.02068$ vs.\ $0.00668$). At fixed separation $d=4, \Delta t=4.0$ on $L=10$, this \texttt{bond} inversion amplifies to $\bar{C}_X/\bar{C}_Z = 10.50$ ($0.002174$ vs.\ $0.000207$), whereas at longer separation $L=10, d=6, \Delta t=6.0$ the finite thermal correlation length at $\beta = 0.7$ suppresses both bases ($\bar{C}_Z = 2.49\times 10^{-5}$, $\bar{C}_X = 0.0$) without inversion. Thermal ESD clears both $Z$ and $X$ bases at $\beta \le 0.5$ for \texttt{spin}, while \texttt{bond} retains a small $X$-basis tail ($0.00367$) at $\beta = 0.5$ before reaching complete ESD at $\beta \le 0.3$; all 1-bit parity and total-charge coarse-grainings on \texttt{bond} give $0.0$ across all temperatures. Finally, across $L \in \{6, 8, 10\}$ at $d=4, \Delta t=4.0, \beta=0.7$, the broadcast entropy density collapses to $H_Z(K)/L = [0.8960, 0.9028, 0.8965]\text{ bit/site}$ (total spread $0.0068\text{ bit/site}$), confirming the extensive classical communication bill.
+
+% ============================================================================
+\section{Experimental Signatures, Trilogy Synthesis, and Conclusions}\label{sec:discussion}
+
+\subsection{Testable Signatures on 8--12 Qubit Quantum Processors}
+
+Because every threshold and scaling law in Lemmas~\ref{lem:xx_vacuum}--\ref{lem:u1_disentangle}, Corollary~\ref{cor:spacelike_harvest}, and Theorems~\ref{thm:fdt_eth}--\ref{thm:remainder_translation} depends only on dimensionless ratios and already manifests cleanly at $L = 6\text{--}8$, all three acts are directly accessible on 8--12 qubit superconducting and trapped-ion processors via digital Trotterized gate sequences and mid-circuit measurements (physical qubit budgets are summarized in Table~\ref{tab:qubits}):
+\begin{enumerate}
+\item \emph{Light-cone causal asymmetry and $1/L$ thermal drift (Lemma~\ref{lem:xx_vacuum} and Theorem~\ref{thm:fdt_eth})}: On an $L=6\text{--}8$ XXZ chain coupled to two probe qubits ($8\text{--}10$ qubits total; reusing a single resettable probe reduces the budget to $7\text{--}9$ qubits for marginal $A_{\caus}$ and $\Sigma_{1\to 2}$, whereas full $D_{\nf}$ tomography requires two probe qubits), preparing the polarized vacuum tests the $|G|$ versus $|G|^2$ two-stage light cone directly; preparing finite-$\beta$ thermal ensembles (via randomized thermal pure states or shallow variational circuits) resolves the $\beta=0$ zero-asymmetry boundary, $h_z=0$ symmetry shielding of \texttt{spin} versus the pure thermal-energy wake of \texttt{bond}, and the $1/L$ drift scaling between $L=6$ and $L=8$.
+\item \emph{Anti-Zeno self-contamination peak and bond-severing shockwave (Theorem~\ref{thm:zeno_firewall})}: Inserting repeated mid-circuit $Z$-basis measurements (or resettable-ancilla dephasing) on the two midpoint sites of an $L=6\text{--}8$ chain ($8\text{--}10$ qubits total) maps both the suppression of $\Sigma_{1\to 2}$ at high measurement rates and the $>\!10\times$ anti-Zeno self-contamination peak $A_{m\to 2}$ at intermediate rates $\gamma_m \sim J$, together with the persistent $\gamma_m \to \infty$ quench shockwave.
+\item \emph{Coaxial equatorial disentanglement and opposite $Z \leftrightarrow X$ basis inversion (Lemma~\ref{lem:u1_disentangle} and Theorem~\ref{thm:remainder_translation})}: Performing single-shot full-chain projective readout after $U_2 V(\Delta t) U_1$ on an $L=6\text{--}8$ chain ($8\text{--}10$ qubits total) directly resolves the exact zero entanglement of $Z_{\rest}+X_5 X_6$ and $Z_{\rest}+Y_5 Y_6$ versus the full revival under $Z_{\rest}+X_5 Y_6$, as well as the opposite finite-temperature $Z\leftrightarrow X$ inversions between \texttt{spin} and \texttt{bond} gates.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Physical qubit budgets for near-term demonstrations of the three shared-medium signatures on superconducting or trapped-ion processors (time evolution $V(\Delta t)$ and \texttt{spin}/\texttt{bond} gates are realized via digital Trotterized gate sequences; the midpoint firewall uses mid-circuit measurements or resettable ancillas; in row~1, reusing a single resettable probe suffices for marginal $A_{\caus}$ and $\Sigma_{1\to 2}$, while full $D_{\nf}$ tomography requires two probes).}
+\label{tab:qubits}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.16\linewidth}p{0.22\linewidth}p{0.17\linewidth}p{0.13\linewidth}@{}}
+\toprule
+Signature & Medium Chain $M$ & Probes \& Readout & Mid-Circuit Control & Total \\
+\midrule
+1. Light-cone wake \& $1/L$ drift & $6\text{--}8$ ($L=6\text{--}8$ XXZ) & $2$ ($S_1, S_2$; 1 w/ reset) & None & 8--10 (7--9 reset) \\
+2. Zeno firewall \& anti-Zeno peak & $6\text{--}8$ ($L=6\text{--}8$ XXZ) & $2$ ($S_1, S_2$ tomography) & Midpoint $Z$ resets & 8--10 \\
+3. $U(1)$ no-go \& $Z\leftrightarrow X$ inversion & $6\text{--}8$ ($L=6\text{--}8$ XXZ) & $2$ ($S_1, S_2$) + chain readout & Post-$O_2$ readout & 8--10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Trilogy Synthesis and Interpretive Boundaries}
+
+Together, Papers~1, 2, and 3 close a single scale-free progression within standard linear quantum mechanics and local CPTP dynamics:
+\begin{itemize}
+\item \emph{Paper~1 (Single finite observer)}~\cite{Bronstein2026a} removed the classical-apparatus idealization, showing that conservation-law amplification, autonomous clock backaction, and thermal memory stability are controlled by dimensionless observer--system ratios ($\eta_{\mathrm{QRF}}, \Pi_{\mathrm{br}}, \Pi_{\mathrm{flip}}, \Pi_\beta$).
+\item \emph{Paper~2 (Isolated multi-observer laboratories)}~\cite{Bronstein2026b} extended those mechanisms to sequential consensus, Wigner's friend reversal, and loophole-free Extended Wigner's Friend Scenarios under private observer-local baths, proving weakest-observer bottlenecks, upward unlocking barriers, Zeno--Wigner complementarity, and LF phase boundaries while preserving bi-laboratory factorization ($\Lambda_{AB} = \Lambda_A \otimes \Lambda_B$).
+\item \emph{Paper~3 (Shared local medium, this work)} removes the last isolation idealization---private baths---and demonstrates that finite observers embedded in a single local medium obey a strict conservation of operational cost. Left alone, $O_1$'s intervention creates a causal wake and a $\mathcal{K}(\beta)/L$ permanent thermal drift (Sec.~\ref{sec:causal_asymmetry}); trying to cut the medium by a Zeno firewall triggers an irreducible bond-severing energy bill $-\langle H_{\hop,\cut}\rangle_\beta$, an $18.18\times$ anti-Zeno self-contamination peak, and a pre-existing correlation rebound (Sec.~\ref{sec:zeno_firewall}); and trying to harness the wake by post-measurement translation avoids signaling only by paying an extensive classical communication bill $H_Z(K)/L \approx 0.90\text{ bit/site}$ while remaining subject to exact $U(1)$ disentanglement no-go rules and thermal ESD (Sec.~\ref{sec:remainder_translation}).
+\end{itemize}
+
+All results across the trilogy are direct mathematical and numerical consequences of linear unitary evolution and local CPTP channels: no spontaneous collapse postulate, hidden variable, or gravitational mechanism is invoked. The central operational lesson of the shared-medium stage is stark: when multiple finite observers share a physical substrate, the remainder connecting the ``one'' and the ``many'' cannot be erased for free---local measurement can only translate it between causal wakes, thermodynamic heating, pre-existing correlation floors, and extensive classical communication ledgers.
+
+\subsection{Conclusions}
+
+By removing the private-bath idealization from finite-observer scale relativity, we have established a complete thesis--antithesis--synthesis account of sequential observers on a shared $U(1)$-conserving spin chain. Natural shared evolution obeys an exact two-stage light-cone hierarchy ($|G|$ before $|G|^2$), an infinite-temperature FDT boundary ($A_{\caus} \equiv 0$, $\Sigma_{1\to 2}^{\mathrm{bond}} \equiv 0$), and an FDT--ETH $1/L$ permanent thermal drift. Midpoint Zeno firewalls enforce an exact bond-severing bill $-\langle H_{\hop,\cut}\rangle_\beta$, suffer an $18.18\times$ anti-Zeno self-contamination catastrophe, and rebound to a pre-existing correlation floor $D_{\nf}(\infty) > 0$. Post-intervention medium measurements translate the remainder into conditional probe entanglement subject to exact no-signaling averaging, a $U(1)$ coaxial equatorial disentanglement no-go theorem, a spacelike entanglement-harvesting floor amplified $562.7\times$ across the light cone, opposite finite-temperature $Z\leftrightarrow X$ basis inversions, and an extensive $\mathcal{O}(L)$ classical communication bill.
+
+\paragraph{Data and Code Availability.}
+All three fully deterministic (zero-random-seed) simulation scripts, archived numerical datasets (passing 15 automated numerical consistency checks), two preserved intermediate diagnostic audit logs (\texttt{stage22b\_\allowbreak zeno\_\allowbreak firewall\_\allowbreak cost\_\allowbreak v1\_\allowbreak failed.json} and \texttt{stage22c\_\allowbreak remainder\_\allowbreak translation\_\allowbreak v1\_\allowbreak failed.json}), and the figure-generation script are openly available at \url{https://github.com/MoxBronstein/shared-medium-scale-relativity} and can be audited or regenerated end-to-end via \texttt{reproduce.py}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bronstein2026a}
+M.~Bronstein,
+Scale Relativity of Finite Quantum Observers: Conservation-Law Amplification, Autonomous Clock Backaction, and Local Thermodynamic Causality,
+Zenodo, \url{https://doi.org/10.5281/zenodo.25604910} (2026).
+
+\bibitem{Bronstein2026b}
+M.~Bronstein,
+Multi-Observer Scale Relativity: Conservation-Law Consensus, Finite-Resource Wigner's Friend, and Local Friendliness Phase Transitions,
+Zenodo, \url{https://doi.org/10.5281/zenodo.25628930} (2026).
+
+\bibitem{Zurek2009}
+W.~H. Zurek,
+Quantum Darwinism,
+Nat. Phys. \textbf{5}, 181 (2009).
+
+\bibitem{Bong2020}
+K.-W.~Bong, A.~Utreras-Alarc\'on, F.~Ghafari, Y.-C.~Liang, N.~Tischler, E.~G. Cavalcanti, G.~J. Pryde, and H.~M. Wiseman,
+A strong no-go theorem on the Wigner's friend paradox,
+Nat. Phys. \textbf{16}, 1199 (2020).
+
+\bibitem{Chiribella2009}
+G.~Chiribella, G.~M. D'Ariano, and P.~Perinotti,
+Theoretical framework for quantum networks,
+Phys. Rev. A \textbf{80}, 022339 (2009).
+
+\bibitem{Pollock2018}
+F.~A. Pollock, C.~Rodr\'iguez-Rosario, T.~Frauenheim, M.~Paternostro, and K.~Modi,
+Non-Markovian quantum processes: Complete framework and efficient characterization,
+Phys. Rev. A \textbf{97}, 012127 (2018).
+
+\bibitem{Milz2021}
+S.~Milz and K.~Modi,
+Quantum stochastic processes and quantum non-Markovian phenomena,
+PRX Quantum \textbf{2}, 030201 (2021).
+
+\bibitem{Lieb1972}
+E.~H. Lieb and D.~W. Robinson,
+The finite group velocity of quantum spin systems,
+Commun. Math. Phys. \textbf{28}, 251 (1972).
+
+\bibitem{Hastings2006}
+M.~B. Hastings and T.~Koma,
+Spectral gap and exponential decay of correlations,
+Commun. Math. Phys. \textbf{265}, 781 (2006).
+
+\bibitem{Bravyi2006}
+S.~Bravyi, M.~B. Hastings, and F.~Verstraete,
+Lieb--Robinson bounds and the generation of correlations and topological quantum order,
+Phys. Rev. Lett. \textbf{97}, 050401 (2006).
+
+\bibitem{Cheneau2012}
+M.~Cheneau, P.~Barmettler, D.~Poletti, M.~Endres, P.~Schau\ss, T.~Fukuhara, C.~Gross, I.~Bloch, C.~Kollath, and S.~Kuhr,
+Light-cone-like spreading of correlations in a quantum many-body system,
+Nature \textbf{481}, 484 (2012).
+
+\bibitem{Deutsch1991}
+J.~M. Deutsch,
+Quantum statistical mechanics in a closed system,
+Phys. Rev. A \textbf{43}, 2046 (1991).
+
+\bibitem{Srednicki1994}
+M.~Srednicki,
+Chaos and quantum thermalization,
+Phys. Rev. E \textbf{50}, 888 (1994).
+
+\bibitem{Rigol2008}
+M.~Rigol, V.~Dunjko, and M.~Olshanii,
+Thermalization and its mechanism for generic isolated quantum systems,
+Nature \textbf{452}, 854 (2008).
+
+\bibitem{DAlessio2016}
+L.~D'Alessio, Y.~Kafri, A.~Polkovnikov, and M.~Rigol,
+From quantum chaos and eigenstate thermalization to statistical mechanics and thermodynamics,
+Adv. Phys. \textbf{65}, 239 (2016).
+
+\bibitem{Vidmar2016}
+L.~Vidmar and M.~Rigol,
+Generalized Gibbs ensemble in integrable lattice models,
+J. Stat. Mech. (2016) 064007.
+
+\bibitem{Misra1977}
+B.~Misra and E.~C.~G. Sudarshan,
+The Zeno's paradox in quantum theory,
+J. Math. Phys. \textbf{18}, 756 (1977).
+
+\bibitem{Kofman2000}
+A.~G. Kofman and G.~Kurizki,
+Acceleration of quantum decay processes by frequent observations,
+Nature \textbf{405}, 546 (2000).
+
+\bibitem{Facchi2008}
+P.~Facchi and S.~Pascazio,
+Quantum Zeno dynamics: mathematical and physical aspects,
+J. Phys. A: Math. Theor. \textbf{41}, 493001 (2008).
+
+\bibitem{Li2018}
+Y.~Li, X.~Chen, and M.~P.~A. Fisher,
+Quantum Zeno effect and the many-body entanglement transition,
+Phys. Rev. B \textbf{98}, 205136 (2018).
+
+\bibitem{Skinner2019}
+B.~Skinner, J.~Ruhman, and A.~Nahum,
+Measurement-induced phase transitions in the dynamics of entanglement,
+Phys. Rev. X \textbf{9}, 031009 (2019).
+
+\bibitem{Fisher2023}
+M.~P.~A. Fisher, V.~Khemani, A.~Nahum, and S.~Vijay,
+Random quantum circuits,
+Annu. Rev. Condens. Matter Phys. \textbf{14}, 335 (2023).
+
+\bibitem{Verstraete2004}
+F.~Verstraete, M.~Popp, and J.~I. Cirac,
+Entanglement versus correlations in spin systems,
+Phys. Rev. Lett. \textbf{92}, 027901 (2004).
+
+\bibitem{Popp2005}
+M.~Popp, F.~Verstraete, M.~A. Mart\'in-Delgado, and J.~I. Cirac,
+Localizable entanglement,
+Phys. Rev. A \textbf{71}, 042306 (2005).
+
+\bibitem{Reznik2003}
+B.~Reznik,
+Entanglement from the vacuum,
+Found. Phys. \textbf{33}, 167 (2003).
+
+\bibitem{PozasKerstjens2015}
+A.~Pozas-Kerstjens and E.~Mart\'in-Mart\'inez,
+Harvesting correlations from the quantum vacuum,
+Phys. Rev. D \textbf{92}, 064042 (2015).
+
+\bibitem{Zanardi1997}
+P.~Zanardi and M.~Rasetti,
+Noiseless quantum codes,
+Phys. Rev. Lett. \textbf{79}, 3306 (1997).
+
+\bibitem{Lidar1998}
+D.~A. Lidar, I.~L. Chuang, and K.~B. Whaley,
+Decoherence-free subspaces for quantum computation,
+Phys. Rev. Lett. \textbf{81}, 2594 (1998).
+
+\bibitem{Kubo1966}
+R.~Kubo,
+The fluctuation--dissipation theorem,
+Rep. Prog. Phys. \textbf{29}, 255 (1966).
+
+\bibitem{Lindblad1976}
+G.~Lindblad,
+On the generators of quantum dynamical semigroups,
+Commun. Math. Phys. \textbf{48}, 119 (1976).
+
+\bibitem{Gorini1976}
+V.~Gorini, A.~Kossakowski, and E.~C.~G. Sudarshan,
+Completely positive dynamical semigroups of $N$-level systems,
+J. Math. Phys. \textbf{17}, 821 (1976).
+
+\bibitem{Landauer1961}
+R.~Landauer,
+Irreversibility and heat generation in the computing process,
+IBM J. Res. Dev. \textbf{5}, 183 (1961).
+
+\bibitem{Guryanova2020}
+Y.~Guryanova, N.~Friis, and M.~Huber,
+Ideal projective measurements have infinite resource costs,
+Quantum \textbf{4}, 222 (2020).
+
+\bibitem{Strang1968}
+G.~Strang,
+On the construction and comparison of difference schemes,
+SIAM J. Numer. Anal. \textbf{5}, 506 (1968).
+
+\bibitem{Wootters1998}
+W.~K. Wootters,
+Entanglement of formation of an arbitrary state of two qubits,
+Phys. Rev. Lett. \textbf{80}, 2245 (1998).
+
+\bibitem{CHSH1969}
+J.~F. Clauser, M.~A. Horne, A.~Shimony, and R.~A. Holt,
+Proposed experiment to test local hidden-variable theories,
+Phys. Rev. Lett. \textbf{23}, 880 (1969).
+
+\bibitem{Horodecki1995}
+R.~Horodecki, P.~Horodecki, and M.~Horodecki,
+Violating Bell inequality by mixed spin-$\frac{1}{2}$ states: necessary and sufficient condition,
+Phys. Lett. A \textbf{200}, 340 (1995).
+
+\bibitem{Peres1996}
+A.~Peres,
+Separability criterion for density matrices,
+Phys. Rev. Lett. \textbf{77}, 1413 (1996).
+
+\bibitem{Horodecki1996}
+M.~Horodecki, P.~Horodecki, and R.~Horodecki,
+Separability of mixed states: necessary and sufficient conditions,
+Phys. Lett. A \textbf{223}, 1 (1996).
+
+\bibitem{Yu2009}
+T.~Yu and J.~H. Eberly,
+Sudden death of entanglement,
+Science \textbf{323}, 598 (2009).
+
+\end{thebibliography}
+
+\end{document}
