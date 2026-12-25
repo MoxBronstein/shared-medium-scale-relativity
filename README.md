@@ -3,8 +3,7 @@
 
 **Author:** Mox Bronstein
 
-<!-- Zenodo DOI badge placeholder: populate after v1.0.0 GitHub Release triggers Zenodo archival -->
-<!-- [![DOI](https://zenodo.org/badge/github/<REPO_ID>.svg)](https://doi.org/10.5281/zenodo.<CONCEPT_ID>) -->
+[![DOI](https://zenodo.org/badge/github/1511619557.svg)](https://doi.org/10.5281/zenodo.25636352)
 [![Paper 1 Sister DOI](https://img.shields.io/badge/Paper%201%20DOI-10.5281%2Fzenodo.25604910-1b4f72.svg)](https://doi.org/10.5281/zenodo.25604910)
 [![Paper 2 Sister DOI](https://img.shields.io/badge/Paper%202%20DOI-10.5281%2Fzenodo.25628930-1b4f72.svg)](https://doi.org/10.5281/zenodo.25628930)
 [![Preprint EN](https://img.shields.io/badge/Preprint-English%20PDF-1b4f72.svg)](papers/shared_medium/manuscript_en.pdf)
@@ -120,3 +119,4 @@ All simulation, plotting, and reproduction code (and archived JSON datasets) are
 
 - **Paper 1 (Single-Observer Framework)**: *Scale Relativity of Finite Quantum Observers: Conservation-Law Amplification, Autonomous Clock Backaction, and Local Thermodynamic Causality*, Zenodo concept DOI [`10.5281/zenodo.25604910`](https://doi.org/10.5281/zenodo.25604910).
 - **Paper 2 (Isolated Multi-Observer Laboratories)**: *Multi-Observer Scale Relativity: Conservation-Law Consensus, Finite-Resource Wigner's Friend, and Local Friendliness Phase Transitions*, Zenodo concept DOI [`10.5281/zenodo.25628930`](https://doi.org/10.5281/zenodo.25628930).
+- **Paper 3 (Shared-Medium Trilogy Finale, this repo)**: *Shared-Medium Scale Relativity: Causal Asymmetry, Zeno Firewalls, and Measurement-Induced Remainder Translation*, Zenodo concept DOI [`10.5281/zenodo.25636352`](https://doi.org/10.5281/zenodo.25636352) (`v1.0.0` snapshot DOI [`10.5281/zenodo.25636353`](https://doi.org/10.5281/zenodo.25636353)).
