@@ -23,3 +23,9 @@ venv/
 .DS_Store
 Thumbs.db
 *.swp
+
+# Google Drive sync metadata & Python packaging
+.tmp.drivedownload/
+.tmp.driveupload/
+desktop.ini
+*.egg-info/
