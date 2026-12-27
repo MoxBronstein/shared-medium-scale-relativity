@@ -23,6 +23,7 @@ This standalone repository accompanies **Paper 3**, the concluding installment o
 - **English Preprint (LaTeX / PDF, 40 verified refs)**: [`papers/shared_medium/manuscript_en.pdf`](papers/shared_medium/manuscript_en.pdf) ([source `.tex`](papers/shared_medium/manuscript_en.tex))
 - **中文学术预印本 (XeLaTeX / `ctexart`, 40 篇核验文献)**: [`papers/shared_medium/manuscript_zh.pdf`](papers/shared_medium/manuscript_zh.pdf) ([source `.tex`](papers/shared_medium/manuscript_zh.tex))
 - **Full Audit & Traceability Matrix**: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)
+- **Trilogy Single-Source-of-Truth Ledgers**: [`NOTATION.md`](https://github.com/MoxBronstein/quantum-observer-scale-relativity/blob/main/docs/NOTATION.md) (unified symbols, measurement conventions & qubit budget) | [`THEOREM_LEDGER.md`](https://github.com/MoxBronstein/quantum-observer-scale-relativity/blob/main/docs/THEOREM_LEDGER.md) (Tier A/B/C formal results across Papers 1–3)
 
 ---
 
@@ -95,6 +96,24 @@ shared-medium-scale-relativity/
 │
 └── results_stage22/                                 # 3 verified Stage 22 JSONs + 2 preserved *_v1_failed.json audit logs
 ```
+
+---
+
+## Lean 4 / Mathlib Formal Verification
+
+The finite-dimensional algebraic, spectral, and calculus cores of all six formal results in Paper 3 (plus one warmup projection lemma) are machine-checked in Lean `4.37.0-rc2` + Mathlib (`v4.37.0-rc2`) with **zero `sorry`**, **zero custom axioms** (`ALLOWED_AXIOMS = {propext, Classical.choice, Quot.sound}`), and archived under [`formal/`](formal/) (full index: [`formal/paper3_index.md`](formal/paper3_index.md)).
+
+| Lean File | Formal Result (Current Equation Numbers) | Spec | `verified_zero_sorry` | Time (s) | Theorems / Axioms |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| [`formal/warmup_projection.lean`](formal/warmup_projection.lean) | Warmup: idempotent self-adjoint `‖P‖ ≤ 1` | [`warmup_projection.md`](formal/warmup_projection.md) | `true` | `11.295` | 2 / std 3 |
+| [`formal/paper3_lemma1.lean`](formal/paper3_lemma1.lean) | **Lemma 1** (`lem:xx_vacuum`, Eqs. 9–10) | [`paper3_lemma1_spec.md`](formal/paper3_lemma1_spec.md) | `true` | `51.122` | 3 / std 3 |
+| [`formal/paper3_lemma2.lean`](formal/paper3_lemma2.lean) | **Lemma 2** (`lem:u1_disentangle`, Eq. 18) | [`paper3_lemma2_spec.md`](formal/paper3_lemma2_spec.md) | `true` | `12.726` | 7 / std 3 |
+| [`formal/paper3_theorem1.lean`](formal/paper3_theorem1.lean) | **Theorem 1** (`thm:fdt_eth`, Eq. 11) | [`paper3_theorem1_spec.md`](formal/paper3_theorem1_spec.md) | `true` | `13.519` | 6 / std 3 |
+| [`formal/paper3_theorem2.lean`](formal/paper3_theorem2.lean) | **Theorem 2** (`thm:zeno_firewall`, Eqs. 15–17) | [`paper3_theorem2_spec.md`](formal/paper3_theorem2_spec.md) | `true` | `12.787` | 7 / std 3 |
+| [`formal/paper3_theorem3.lean`](formal/paper3_theorem3.lean) | **Theorem 3** (`thm:remainder_translation`, Eq. 8 & Sec. IV) | [`paper3_theorem3_spec.md`](formal/paper3_theorem3_spec.md) | `true` | `13.383` | 8 / std 3 |
+| [`formal/paper3_corollary1.lean`](formal/paper3_corollary1.lean) | **Corollary 1** (`cor:spacelike_harvest`, Eq. 4) | [`paper3_corollary1_spec.md`](formal/paper3_corollary1_spec.md) | `true` | `16.315` | 6 / std 3 |
+
+**Scope boundary.** The Lean 4 proofs machine-check the finite-dimensional algebraic, spectral, trace-norm, and calculus identities with explicit mathematical hypotheses (e.g., `2 ≤ L`, `x₁ ≠ x₂`, `‖G‖ ≤ 1`, `0 < gibbsVar E β`, `ΔE > 0`, disjoint bonds, normalized pure single-sector states for Eq. 18). Physical hypotheses and numerical findings—including the ETH assumption, short-range thermal clustering, adiabatic elimination rates, von Neumann entropy monotonicity, finite-temperature `Z ↔ X` inversions, ESD thresholds, and the specific `C(0,8) = 4.760e-4` / `562.7×` amplification values—are *not* axiomatized in Lean and remain verified by the deterministic simulation suite and archived JSON datasets (`reproduce.py --verify-only`). Local Mathlib starter environment: `D:\AgentTools\Lean\mathlib-starter` (re-check via [`formal/lean_bridge.py`](formal/lean_bridge.py)).
 
 ---
 

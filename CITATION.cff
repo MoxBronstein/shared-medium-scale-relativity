@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Bronstein"
     given-names: "Mox"
-version: "1.0.0"
+version: "1.1.0"
 doi: "10.5281/zenodo.25636352"
 identifiers:
   - type: doi
@@ -14,7 +14,7 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25636353"
     description: "Zenodo immutable snapshot DOI for release v1.0.0."
-date-released: "2026-12-26"
+date-released: "2026-12-27"
 repository-code: "https://github.com/MoxBronstein/shared-medium-scale-relativity"
 license: "MIT"
 keywords:

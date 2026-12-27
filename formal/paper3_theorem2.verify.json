@@ -1,0 +1,50 @@
+{
+  "lean_version": "Lean (version 4.37.0-rc2, x86_64-w64-windows-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)",
+  "file": "paper3_theorem2.lean",
+  "exit_code": 0,
+  "elapsed_sec": 12.787,
+  "error_count": 0,
+  "warning_count": 0,
+  "sorry_count": 0,
+  "custom_axiom_count": 0,
+  "axioms_reported": {
+    "MathFormalizer.Paper3.Theorem2.trace_mul_pinch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Theorem2.bond_severing_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Theorem2.trace_lindbladD_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Theorem2.lindbladD_of_hermitian_involution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Theorem2.two_site_dephasing_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Theorem2.gammaEff_le_peak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Theorem2.gammaEff_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "disallowed_axioms": {},
+  "verified_zero_sorry": true,
+  "diagnostics": []
+}

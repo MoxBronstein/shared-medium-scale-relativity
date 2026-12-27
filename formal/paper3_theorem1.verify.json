@@ -1,0 +1,45 @@
+{
+  "lean_version": "Lean (version 4.37.0-rc2, x86_64-w64-windows-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)",
+  "file": "paper3_theorem1.lean",
+  "exit_code": 0,
+  "elapsed_sec": 13.519,
+  "error_count": 0,
+  "warning_count": 0,
+  "sorry_count": 0,
+  "custom_axiom_count": 0,
+  "axioms_reported": {
+    "MathFormalizer.Paper3.Theorem1.unitary_preserves_scalar_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Theorem1.spin_flip_shielding_single_site": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Theorem1.bondChoiDiff_trace_dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Theorem1.gibbsEnergy_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Theorem1.gibbsExpectC_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Theorem1.fdt_linear_response_scaling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "disallowed_axioms": {},
+  "verified_zero_sorry": true,
+  "diagnostics": []
+}

@@ -1,0 +1,45 @@
+{
+  "lean_version": "Lean (version 4.37.0-rc2, x86_64-w64-windows-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)",
+  "file": "paper3_corollary1.lean",
+  "exit_code": 0,
+  "elapsed_sec": 16.315,
+  "error_count": 0,
+  "warning_count": 0,
+  "sorry_count": 0,
+  "custom_axiom_count": 0,
+  "axioms_reported": {
+    "MathFormalizer.Paper3.Corollary1.spacelike_disjoint_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Corollary1.Ueff_pi_div_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Corollary1.Ueff_mul_conj_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Corollary1.not_posSemidef_of_neg_eigenvalue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Corollary1.harvesting_amplification_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Corollary1.harvesting_amplification_gt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "disallowed_axioms": {},
+  "verified_zero_sorry": true,
+  "diagnostics": []
+}

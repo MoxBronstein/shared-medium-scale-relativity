@@ -1,0 +1,24 @@
+{
+  "lean_version": "Lean (version 4.37.0-rc2, x86_64-w64-windows-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)",
+  "file": "warmup_projection.lean",
+  "exit_code": 0,
+  "elapsed_sec": 11.295,
+  "error_count": 0,
+  "warning_count": 0,
+  "sorry_count": 0,
+  "custom_axiom_count": 0,
+  "axioms_reported": {
+    "MathFormalizer.Warmup.orthogonal_projection_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Warmup.orthogonal_projection_opNorm_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verified_zero_sorry": true,
+  "diagnostics": []
+}

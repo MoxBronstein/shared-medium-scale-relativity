@@ -37,6 +37,24 @@ This document provides machine-level traceability linking the bilingual preprint
 
 ---
 
+## Lean 4 / Mathlib Formal Verification
+
+All six formal results of Paper 3 (plus one warmup projection lemma) have their finite-dimensional algebraic, spectral, and calculus cores verified in Lean `4.37.0-rc2` + Mathlib (`v4.37.0-rc2`) with zero `sorry` and only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Complete proof scripts, specs, `.verify.json` logs, the index, and the zero-dependency bridge script are archived in [`formal/`](formal/) (see [`formal/paper3_index.md`](formal/paper3_index.md)).
+
+| Lean File | Paper Result & Reconciled Equations (`manuscript_en.pdf`) | Spec | `verified_zero_sorry` | Time (s) | Theorems / Axioms |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| [`formal/warmup_projection.lean`](formal/warmup_projection.lean) | Warmup: idempotent self-adjoint `‖P‖ ≤ 1` | [`warmup_projection.md`](formal/warmup_projection.md) | `true` | `11.295` | 2 / std 3 |
+| [`formal/paper3_lemma1.lean`](formal/paper3_lemma1.lean) | **Lemma 1** (`lem:xx_vacuum`, Eqs. 9–10; draft `Eqs. 6–7`) | [`paper3_lemma1_spec.md`](formal/paper3_lemma1_spec.md) | `true` | `51.122` | 3 / std 3 |
+| [`formal/paper3_lemma2.lean`](formal/paper3_lemma2.lean) | **Lemma 2** (`lem:u1_disentangle`, Eq. 18; draft `Eq. 12`) | [`paper3_lemma2_spec.md`](formal/paper3_lemma2_spec.md) | `true` | `12.726` | 7 / std 3 |
+| [`formal/paper3_theorem1.lean`](formal/paper3_theorem1.lean) | **Theorem 1** (`thm:fdt_eth`, Eq. 11; draft `Eq. 8`) | [`paper3_theorem1_spec.md`](formal/paper3_theorem1_spec.md) | `true` | `13.519` | 6 / std 3 |
+| [`formal/paper3_theorem2.lean`](formal/paper3_theorem2.lean) | **Theorem 2** (`thm:zeno_firewall`, Eqs. 15–17; draft `Eqs. 9–11`) | [`paper3_theorem2_spec.md`](formal/paper3_theorem2_spec.md) | `true` | `12.787` | 7 / std 3 |
+| [`formal/paper3_theorem3.lean`](formal/paper3_theorem3.lean) | **Theorem 3** (`thm:remainder_translation`, Eq. 8 & Sec. IV) | [`paper3_theorem3_spec.md`](formal/paper3_theorem3_spec.md) | `true` | `13.383` | 8 / std 3 |
+| [`formal/paper3_corollary1.lean`](formal/paper3_corollary1.lean) | **Corollary 1** (`cor:spacelike_harvest`, Eq. 4) | [`paper3_corollary1_spec.md`](formal/paper3_corollary1_spec.md) | `true` | `16.315` | 6 / std 3 |
+
+**Scope boundary.** Lean 4 checks only the finite-dimensional algebraic, spectral, trace-norm, and calculus identities under explicit hypotheses (`2 ≤ L`, `x₁ ≠ x₂`, `‖G‖ ≤ 1`, `0 < gibbsVar E β`, `ΔE > 0`, disjoint bonds, normalized pure single-sector states for Eq. 18). Physical hypotheses and numerical thresholds—ETH, short-range thermal clustering, adiabatic elimination rates, von Neumann entropy monotonicity, finite-temperature `Z ↔ X` inversions, ESD thresholds, and `C(0,8) = 4.760e-4` / `562.7×` amplification—remain verified exclusively by the deterministic Python simulations and locked JSON datasets. Re-verification environment: `D:\AgentTools\Lean\mathlib-starter` via [`formal/lean_bridge.py`](formal/lean_bridge.py) (draft skeleton files such as `paper3_lemma1_skeleton.*` are intentionally excluded from `formal/`).
+
+---
+
 ## 3. JSON Legacy Key Note (`"XXX"` in `stage22a`)
 
 To guarantee zero post-hoc alteration of locked simulation outputs, `results_stage22/stage22a_causal_asymmetry_eth.json` preserves its original internal dictionary key `"XXX"` for the integrable control parameters `Delta_z = 1.0, Delta_2 = 0.0`. Because Eq.~(1) of the paper uses $\sigma_j^+\sigma_{j+1}^- + \sigma_j^-\sigma_{j+1}^+ = \frac{1}{2}(\sigma_j^x\sigma_{j+1}^x + \sigma_j^y\sigma_{j+1}^y)$, the standard XXZ anisotropy is $\Delta_{\mathrm{XXZ}} = 2\Delta_z$, so `Delta_z = 1.0, Delta_2 = 0.0` physically corresponds to the **gapped integrable XXZ chain ($\Delta_{\mathrm{XXZ}} = 2.0$)**, as accurately labeled throughout `manuscript_en.pdf`, `manuscript_zh.pdf`, and Fig. 1(d) (`Int. XXZ (\Delta_{XXZ}=2)`).

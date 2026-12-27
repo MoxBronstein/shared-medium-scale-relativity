@@ -1,0 +1,50 @@
+{
+  "lean_version": "Lean (version 4.37.0-rc2, x86_64-w64-windows-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)",
+  "file": "paper3_lemma2.lean",
+  "exit_code": 0,
+  "elapsed_sec": 12.726,
+  "error_count": 0,
+  "warning_count": 0,
+  "sorry_count": 0,
+  "custom_axiom_count": 0,
+  "axioms_reported": {
+    "MathFormalizer.Paper3.Lemma2.B56_sq_eq_Podd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Lemma2.Podd_mulVec_coaxial_same": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Lemma2.Podd_mulVec_coaxial_opp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Lemma2.det_condAmpMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Lemma2.sum_orthonormal_weightedConcurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Lemma2.coaxial_zero_concurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MathFormalizer.Paper3.Lemma2.mub_saturated_at_pi_div_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "disallowed_axioms": {},
+  "verified_zero_sorry": true,
+  "diagnostics": []
+}
